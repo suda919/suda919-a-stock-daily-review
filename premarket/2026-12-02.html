@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股盘前简报 · 2026-12-02（周三）</title>
+<style>
+  :root{
+    --up:#E24B4A;
+    --down:#1A8F4A;
+    --ink:#1a1a1a;
+    --ink2:#3d3d3d;
+    --muted:#6b6b6b;
+    --line:#e2e0dc;
+    --bg:#faf9f7;
+    --card:#ffffff;
+    --accent:#8a6d3b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px;}
+  .kicker{font-size:12px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:27px;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em;font-weight:700;}
+  .sub{font-size:13px;color:var(--muted);margin-bottom:6px;}
+  .dateline{font-size:12px;color:var(--muted);padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:24px;}
+
+  .verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);padding:20px 22px;margin-bottom:14px;}
+  .verdict .tag{font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:8px;}
+  .verdict .big{font-size:21px;font-weight:700;line-height:1.45;margin-bottom:12px;letter-spacing:-.01em;}
+  .verdict p{margin:0 0 10px;color:var(--ink2);}
+  .verdict p:last-child{margin-bottom:0;}
+  .verdict .lbl{font-weight:700;color:var(--ink);}
+
+  h2{font-size:17px;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.01em;}
+  h2 .num{color:var(--accent);font-weight:400;margin-right:8px;font-variant-numeric:tabular-nums;}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:14px;}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;padding:7px 8px 7px 0;border-bottom:1px solid var(--ink);white-space:nowrap;}
+  td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;}
+  .up{color:var(--up);font-weight:600;}
+  .down{color:var(--down);font-weight:600;}
+  .flat{color:var(--ink2);font-weight:600;}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 10px;}
+
+  .cols{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;}
+  .col{flex:1 1 340px;background:var(--card);border:1px solid var(--line);padding:16px 18px;}
+  .col .hd{font-size:13px;font-weight:700;letter-spacing:.06em;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line);}
+  .col ul{margin:0;padding-left:0;list-style:none;}
+  .col li{margin-bottom:11px;padding-left:0;font-size:14px;color:var(--ink2);}
+  .col li:last-child{margin-bottom:0;}
+  .col li b{color:var(--ink);}
+
+  .sig{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:12px;}
+  .sig .t{font-weight:700;font-size:15px;margin-bottom:6px;}
+  .sig .d{font-size:14px;color:var(--ink2);}
+  .sig .thr{font-size:13.5px;color:var(--ink);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+
+  .box{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin:14px 0;}
+  .box .t{font-weight:700;margin-bottom:8px;font-size:14px;}
+  .item{margin-bottom:14px;font-size:14px;color:var(--ink2);}
+  .item:last-child{margin-bottom:0;}
+  .item .d{font-weight:700;color:var(--ink);display:block;margin-bottom:2px;}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.8;}
+  footer p{margin:0 0 8px;}
+  @media (max-width:640px){
+    body{font-size:14px;}
+    .wrap{padding:20px 14px 40px;}
+    h1{font-size:22px;}
+    .verdict .big{font-size:18px;}
+    table{font-size:13px;}
+    th,td{padding:7px 6px 7px 0;}
+    .cols{gap:12px;}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .wrap{max-width:100%;padding:0;}
+    h2{page-break-after:avoid;}
+    table,.sig,.box,.col{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Pre-market Brief</div>
+  <h1>隔夜把钱给了存储和光模块，A50 只给了 0.04%</h1>
+  <div class="sub">两日逼空后的第二天，指数在原地，钱在换链</div>
+  <div class="dateline">数据截至 2026-12-02 08:46（北京时间）｜昨日为 12/01 A 股收盘，隔夜为 12/01 美股常规时段</div>
+
+  <div class="verdict">
+    <div class="tag">一句话结论</div>
+    <div class="big">平开偏强、指数空间很窄（-0.2% ~ +0.6%，对应 3,646-3,675），今天的钱只走一条路：存储、光模块/CPO、半导体设备。</div>
+    <p><span class="lbl">主要矛盾</span>：隔夜费半 +4.71% 给了强映射，昨日 A 股这条链却被主力砸了 244 亿（华为产业链净流出居首）、创业板 -2.88%、科创50 -3.54%。<b>外面涨的正好是昨天里面跌的</b>——这是「高开修复」最典型的形态，但修复的成色只能由量能决定。</p>
+    <p><span class="lbl">为什么不给「指数大涨」</span>：A50 夜盘只 +0.04%（13,044），而 KOSPI 现涨 +2.73%、日经 +2.01%。<b>费半 +4.71% 对上 A50 +0.04%，折让比约 118:1</b>，是近一个月最极端的一次。外资愿意为存储/光模块付溢价，不愿意为指数付溢价。这个比值本身就是答案：<b>做个股，不做指数。</b></p>
+    <p><span class="lbl">主攻</span>：存储模组、光模块/CPO（迈威尔与 Lumentum 合并预期）、半导体设备、石油石化（霍尔木兹油轮触雷、WTI +4.87%）、稀土永磁（昨日主力净流入 20.71 亿居首）。</p>
+    <p><span class="lbl">承压</span>：AI 应用与算力租赁（10Y 美债跳 +10.06bp 至 5.0541%）、传媒短剧（广电总局专项治理）、电解铝（LME 新增印尼华青铝业交割品牌）、ST 与高位连板（科蓝软件今日变 ST科蓝）。</p>
+  </div>
+
+  <h2><span class="num">01</span>隔夜外围｜费半 +4.71% 直逼万点，存储与光通信是唯一主线</h2>
+  <p class="note">12/01 美股常规时段收盘（北京时间 12/02 05:00）。道指日线六连涨，纳指、标普三连涨。</p>
+  <table>
+    <thead><tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌</th><th class="num">幅度</th></tr></thead>
+    <tbody>
+      <tr><td>道琼斯工业</td><td class="num">50,935.33</td><td class="num up">+111.60</td><td class="num up">+0.22%</td></tr>
+      <tr><td>标普 500</td><td class="num">7,404.20</td><td class="num up">+59.47</td><td class="num up">+0.81%</td></tr>
+      <tr><td>纳斯达克综合</td><td class="num">24,800.05</td><td class="num up">+320.84</td><td class="num up">+1.31%</td></tr>
+      <tr><td>费城半导体 SOX</td><td class="num">9,883.19</td><td class="num up">+444.48</td><td class="num up">+4.71%</td></tr>
+      <tr><td>纳斯达克中国金龙</td><td class="num">未获取</td><td class="num">—</td><td class="num down">-0.03%</td></tr>
+      <tr><td>VIX</td><td class="num">19.26</td><td class="num down">-2.70</td><td class="num down">-12.30%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">口径说明：金龙指数收盘点位未获取，仅获幅度 -0.03%（中概基本持平）。VIX 取 Yahoo 收盘 19.26 / -12.30%；另有 21.02 的口径（东财财富号复盘），两者差距较大，此处并列不做取舍。指数涨幅几乎全部由半导体与光通信贡献，标普 11 个板块中通信服务与信息技术领涨——<b>这是结构性上涨，不是全面 risk-on。</b></p>
+
+  <table>
+    <thead><tr><th>关键个股</th><th class="num">幅度</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>Coherent</td><td class="num up">+9.57%</td><td>光通信最强，连续第二日领涨</td></tr>
+      <tr><td>康宁</td><td class="num up">+8.81%</td><td>光纤/光连接</td></tr>
+      <tr><td>AMD</td><td class="num up">+8% 以上</td><td>费半内部弹性最大</td></tr>
+      <tr><td>Ciena</td><td class="num up">+7.13%</td><td>光传输设备</td></tr>
+      <tr><td>迈威尔科技</td><td class="num up">+6.03%</td><td>与 Lumentum 合并预期，光通信整合加速</td></tr>
+      <tr><td>美光科技</td><td class="num up">+5.96%</td><td>存储链核心</td></tr>
+      <tr><td>英特尔</td><td class="num up">+5.64%</td><td>—</td></tr>
+      <tr><td>Lumentum</td><td class="num up">+5.38%</td><td>光器件，合并传闻标的</td></tr>
+      <tr><td>希捷科技</td><td class="num up">+5.33%</td><td>HDD/近线存储</td></tr>
+      <tr><td>SK 海力士（ADR）</td><td class="num up">+5.12%</td><td>HBM 主力</td></tr>
+      <tr><td>博通</td><td class="num up">+5% 以上</td><td>ASIC 与交换芯片</td></tr>
+      <tr><td>西部数据</td><td class="num up">+4.85%</td><td>—</td></tr>
+      <tr><td>闪迪</td><td class="num up">+4.50%</td><td>NAND</td></tr>
+      <tr><td>ARM</td><td class="num up">+4% 以上</td><td>—</td></tr>
+      <tr><td>台积电（ADR）</td><td class="num up">+3.54%</td><td>—</td></tr>
+      <tr><td>英伟达</td><td class="num up">+2.70%</td><td>距 10 月历史收盘高点仍 -34%；宣布与 SpaceX 共建太空算力（Vera Rubin 上轨道）、推 AI 智能体专用服务器；CFO 称明年营收 +75%、需求超供给</td></tr>
+      <tr><td>特斯拉</td><td class="num up">+2.59%</td><td>—</td></tr>
+      <tr><td>Meta</td><td class="num up">+2.29%</td><td>—</td></tr>
+      <tr><td>谷歌 A</td><td class="num up">+1.63%</td><td>—</td></tr>
+      <tr><td>亚马逊</td><td class="num up">+1.45%</td><td>—</td></tr>
+      <tr><td>苹果</td><td class="num down">-0.79%</td><td>—</td></tr>
+      <tr><td>微软</td><td class="num down">-2.41%</td><td>七巨头内部最大跌幅，软件端与硬件端继续劈叉</td></tr>
+      <tr><td>Anthropic</td><td class="num up">+4.05%</td><td>四连涨、再创收盘新高</td></tr>
+      <tr><td>Bloom Energy</td><td class="num up">+18.09%</td><td>三日累涨近 50%，AI 电力缺口叙事</td></tr>
+      <tr><td>蔚来 / 理想 / 京东</td><td class="num down">-7.27% / -2.34% / -2.01%</td><td>中概新能源车与平台分化</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead><tr><th>隔夜欧股</th><th class="num">收盘</th><th class="num">幅度</th></tr></thead>
+    <tbody>
+      <tr><td>英国 FTSE 100</td><td class="num">未获取</td><td class="num up">+0.84%</td></tr>
+      <tr><td>法国 CAC 40</td><td class="num">8,217.69</td><td class="num up">+0.83%</td></tr>
+      <tr><td>德国 DAX</td><td class="num">25,558.80</td><td class="num up">+0.73%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">欧股三大指数全线上涨，与美股同向——和 12/01 早间的「美股涨、欧股跌」背离相比，这次是<b>全球风险偏好同步修复</b>，比昨天干净。但欧股涨幅只有美股的一半，说明主导变量仍是费半这一条链，不是宏观。</p>
+
+  <h2><span class="num">02</span>商品 · 汇率 · 利率｜油价飙 5%，金价跳水，长端利率跳 10bp</h2>
+  <table>
+    <thead><tr><th>品种</th><th class="num">最新</th><th class="num">变动</th><th>解读</th></tr></thead>
+    <tbody>
+      <tr><td>WTI 原油（1 月）</td><td class="num">86.41</td><td class="num up">+4.87%</td><td>霍尔木兹海峡三艘油轮触雷爆炸；特朗普称「美国已无意与伊朗达成协议」</td></tr>
+      <tr><td>布伦特原油（2 月）</td><td class="num">94.79</td><td class="num up">+4.81%</td><td>阿联酋穆尔班原油 87，价差结构正常，属恐慌溢价不是缺货</td></tr>
+      <tr><td>COMEX 黄金（2 月）</td><td class="num">3,627.70</td><td class="num down">-1.04%</td><td>现货金 3,606.76（-0.53%）；12 月合约 3,600.40（-1.03%）</td></tr>
+      <tr><td>COMEX 白银（3 月）</td><td class="num">43.273</td><td class="num down">-0.34%</td><td>现货银 43.178（<b>+0.48%</b>），期现方向相反，别单看一边</td></tr>
+      <tr><td>LME 铜</td><td class="num">12,265</td><td class="num up">+170 美元</td><td>+1.41%，工业金属跟随风险偏好修复</td></tr>
+      <tr><td>LME 铝</td><td class="num">2,832</td><td class="num up">+42 美元</td><td>+1.51%，但今日起 LME 可签发印尼华青铝业仓单，供给端有增量</td></tr>
+      <tr><td>美元指数</td><td class="num">104.719</td><td class="num up">+0.32%</td><td>USDJPY 160.84，日元续弱</td></tr>
+      <tr><td>10Y 美债</td><td class="num">5.0541%</td><td class="num up">+10.06bp</td><td><b>本轮最关键的一条</b>：单日跳 10bp，重回 5% 上方</td></tr>
+      <tr><td>2Y 美债</td><td class="num">4.8347%</td><td class="num up">+7.71bp</td><td>短端跟随，CME 12 月加息 25bp 概率 88.9%、50bp 11.1%</td></tr>
+      <tr><td>离岸人民币</td><td class="num">6.66 附近</td><td class="num down">走弱</td><td>精确点位与变动点数未获取；在岸 6.6665，小幅承压</td></tr>
+      <tr><td>富时 A50 夜盘</td><td class="num">13,044</td><td class="num up">+0.04%</td><td>05:15 收盘，已含美股全程——<b>外资一分钱都没多给</b></td></tr>
+      <tr><td>比特币</td><td class="num">60,527</td><td class="num up">+3.5%</td><td>重回 6 万美元上方</td></tr>
+    </tbody>
+  </table>
+  <p class="note">这组数据里最该盯的不是油价，是 <b>10Y +10.06bp 与 2Y +7.71bp 同时跳、而股市还在涨</b>。这不是「杀估值」的利率上行，是「经济强 + 通胀预期回」的利率上行（10 月 JOLTS 职位空缺升至近两年半最高、11 月 ISM 制造业 55.4% 连续 11 个月扩张）。对应 A 股的正确读法：<b>顺周期、资源、有现金流的方向占优；纯估值驱动的 AI 应用和算力租赁是被压的一头。</b>昨天 A 股杀的恰好是后者，今天不一定能全须全尾地修回来。</p>
+
+  <h2><span class="num">03</span>今早亚太｜韩股开盘 +1.9% 现涨 2.73%，日经 +2.01%</h2>
+  <table>
+    <thead><tr><th>指数</th><th class="num">开盘</th><th class="num">开盘幅度</th><th class="num">最新</th><th class="num">最新幅度</th></tr></thead>
+    <tbody>
+      <tr><td>韩国 KOSPI</td><td class="num">5,383.17</td><td class="num up">+1.90%</td><td class="num">5,428.96</td><td class="num up">+2.73%</td></tr>
+      <tr><td>日经 225</td><td class="num">60,683.65</td><td class="num up">+0.54%</td><td class="num">61,570.57</td><td class="num up">+2.01%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">日韩都是「开盘温和、随后拉升」，说明隔夜费半的强映射在亚洲时段被继续交易，不是一次性高开。<b>但关键比值在此</b>：KOSPI +2.73%、日经 +2.01%，A50 夜盘只 +0.04%。韩股权重是三星 + 海力士（正是隔夜涨的存储），A50 权重是银行、保险、白酒、地产（正是昨天资金流入的方向）。<b>这个折让比约 68:1（对韩）、50:1（对日），比 11 月任何一次都极端</b>——它告诉你：今天 A 股的涨幅会高度集中在存储与光模块，指数层面几乎拿不到。</p>
+
+  <h2><span class="num">04</span>昨夜至今国内消息面</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="hd">利好 / 可交易</div>
+      <ul>
+        <li><b>11 月财新（RatingDog）制造业 PMI 51.6</b>，连续 12 个月站上荣枯线，企业信心创七个月新高；新出口订单连续第五个月增长，投入成本通胀连续第二个月放缓至年内最低。与官方 PMI 49.4% 的差值，指向<b>出口与中小企业好于大型国企</b>。</li>
+        <li><b>霍尔木兹海峡三艘油轮触雷爆炸</b>，WTI 单日 +4.87%。A 股石油石化昨日涨幅为零（申万 -0.00%），是少见的「催化在前、股价未动」的组合。</li>
+        <li><b>稀土永磁昨日主力净流入 20.71 亿，居全市场第一</b>。北方稀土、中国稀土、盛和资源、天和磁材涨停，中科磁业 20cm。三季报北方稀土净利 +136.55%、金力永磁 +47.48%（机器人及伺服电机收入 +101.77%），业绩是硬的。</li>
+        <li><b>DeepSeek 正式开源 DeepInfer 华为昇腾平台生产级推理代码</b>。国产算力的软件栈补齐，对昇腾链是实质进展，不是喊话。</li>
+        <li><b>发改委、能源局发布《虚拟电厂参与电力市场交易工作指引》</b>，明确分级、入市注册、计量结算。已建成项目 592 个、最大调节能力 2,042.8 万千瓦。</li>
+        <li><b>MLCC 涨价延续</b>：TrendForce 称 Q4 订单稳健，2027Q1 淡季成品订单仍季增约 5%；三星电机史上首次拒绝苹果降价要求。昨日 MLCC 主力净流入 17.43 亿。</li>
+        <li><b>11 月 A 股回购 1,658 亿创历史新高</b>（年内累计），分红回购合计 2.08 万亿，投融资比 253.45%。</li>
+        <li><b>两融 11/30 单日 +572.65 亿，历史次高</b>。杠杆资金在加，这是昨日缩量却不崩的原因。</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="hd">利空 / 需警惕</div>
+      <ul>
+        <li><b>10Y 美债 +10.06bp 至 5.0541%</b>、美元 104.719。高估值成长（AI 应用、算力租赁、SaaS）的估值上限被进一步压低。</li>
+        <li><b>昨日科技链被主力系统性砸盘</b>：华为产业链 -244.04 亿（全市场最大）、电子 -170.29 亿、芯片产业链 -160.44 亿、算力工程 -152.95 亿、机器人 -150.88 亿、光通信 -142.82 亿。一天流出六个百亿级板块，这不是调仓，是撤退。</li>
+        <li><b>股票型 ETF 11/30 净卖出 211.51 亿</b>，与两融 +572.65 亿形成「散户加杠杆、机构减仓」的分歧结构。</li>
+        <li><b>美国国务院、国土安全部、USTR 联合发布「中国商业风险提示」</b>，商务部回应「污蔑抹黑、恶意干涉，坚决反对」。对外资情绪与出口链是扰动。</li>
+        <li><b>广电总局部署微短剧专项治理</b>，解决低俗化问题。昨日传媒已跌 3.61%（申万跌幅第一），AI 短剧、网络游戏是重灾区，今日仍有压力。</li>
+        <li><b>LME 今日起可签发印尼华青铝业铝仓单</b>，缓解历史性供应紧张。对电解铝是供给端利空，昨日有色上涨的逻辑要打折。</li>
+        <li><b>监管个案</b>：嘉和美康因涉嫌信披违规被证监会立案；微创光电董事兼总经理陈军因涉嫌违规披露被刑事拘留。</li>
+        <li><b>今日 18,970 亿逆回购到期</b>（13,970 亿隔夜 + 5,000 亿 7 天），为历史级单日到期量，续作方式 09:20 见分晓。</li>
+        <li><b>解禁 40.8 亿（7 家）</b>：深粮控股 37.51 亿、占股本 56.9%，是单日最大压力源。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">05</span>昨日 A 股｜缩量回调，高低切换，创业板被光模块拖死</h2>
+  <table>
+    <thead><tr><th>指数</th><th class="num">收盘</th><th class="num">幅度</th><th>开 / 高 / 低</th><th class="num">振幅</th><th class="num">成交额</th></tr></thead>
+    <tbody>
+      <tr><td>上证指数</td><td class="num">3,653.22</td><td class="num down">-0.58%</td><td>3,644.20 / 3,667.18 / 3,640.41</td><td class="num">0.73%</td><td class="num">8,873 亿</td></tr>
+      <tr><td>深证成指</td><td class="num">11,001.46</td><td class="num down">-1.37%</td><td>11,034.14 / 11,137.79 / 10,949.83</td><td class="num">1.69%</td><td class="num">10,123 亿</td></tr>
+      <tr><td>创业板指</td><td class="num">2,469.09</td><td class="num down">-2.88%</td><td>2,494.69 / 2,528.00 / 2,459.68</td><td class="num">2.69%</td><td class="num">5,040 亿</td></tr>
+      <tr><td>科创 50</td><td class="num">1,371.68</td><td class="num down">-3.54%</td><td>1,390.12 / 1,407.01 / 1,361.19</td><td class="num">3.22%</td><td class="num">1,150 亿</td></tr>
+      <tr><td>北证 50</td><td class="num">858.31</td><td class="num down">-4.07%</td><td>881.85 / 885.85 / 856.94</td><td class="num">3.00%</td><td class="num">181 亿</td></tr>
+      <tr><td>科创综指</td><td class="num">1,546.94</td><td class="num down">-2.74%</td><td>未获取</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>沪深 300</td><td class="num">未获取</td><td class="num down">-0.78%</td><td>未获取</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>上证 50</td><td class="num">未获取</td><td class="num down">-0.32%</td><td>未获取</td><td class="num">—</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="t">情绪读数</div>
+    <table>
+      <thead><tr><th>指标</th><th class="num">数值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>两市成交额</td><td class="num">1.9175 万亿</td><td>较前日<b>缩量 4,241.8 亿</b>（-18.25%）；另一口径 1.92 万亿、减 4,296 亿</td></tr>
+        <tr><td>涨跌家数比</td><td class="num">1,533 : 3,904</td><td><b>0.39 : 1</b>，平盘 136 家；下跌家数是上涨的 2.5 倍</td></tr>
+        <tr><td>涨停 / 跌停</td><td class="num">72 / 18</td><td>4 : 1；跌停从 0 家回升到 18 家，是两日逼空后第一次出现真实亏钱效应</td></tr>
+        <tr><td>主力资金</td><td class="num">净流出</td><td>沪市 -324.1 亿、深市 -202.6 亿；板块端华为链 -244.04 亿居首</td></tr>
+        <tr><td>炸板率</td><td class="num">未获取</td><td>无可靠口径，不做估算</td></tr>
+        <tr><td>创业板宽度</td><td class="num">288 : 1,101</td><td>跌停 0 家，但普跌</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box">
+    <div class="t">领涨与领跌</div>
+    <div class="item"><span class="d">领涨</span>申万一级：<b>房地产 +1.32%、钢铁 +1.07%、有色金属 +0.87%</b>。房地产里万科 A、*ST华幸、华远控股、新大正涨停，均为盘中直线拉升；稀土里北方稀土（35.83，+10.01%）、中国稀土、盛和资源、天和磁材涨停，中科磁业 20cm 涨停、银河磁体 +19.26%、金力永磁 +14.56%。</div>
+    <div class="item"><span class="d">领跌</span>申万一级：<b>传媒 -3.61%、通信 -3.55%、电子 -2.32%</b>；商贸零售 -1.86%、家电 -1.85%、计算机 -1.80%。AI 短剧、物理 AI、网络游戏跌幅最大。</div>
+    <div class="item"><span class="d">带崩创业板的权重</span>中际旭创（494.81，<span class="down">-7.02%</span>，开 514.00 / 高 521.55 / 低 492.10）、新易盛（220.92，<span class="down">-8.10%</span>）、天孚通信（153.01，<span class="down">-6.28%</span>）——<b>三只合计拖累创业板指 36.18 点，占当日跌幅近五成</b>。沪电股份 -5.90%、北方华创 -2.76%。</div>
+    <div class="item"><span class="d">结构特征</span>昨日是标准的「高低切换」：钱从两日翻了 16%-21% 的科技成长，挪到滞涨的地产、钢铁、有色。<b>今天隔夜恰好把科技这条链重新点着了</b>，所以今天的核心问题只有一个：钱愿不愿意从昨天的低位板块，再换回科技。</div>
+  </div>
+
+  <h2><span class="num">06</span>今日推演与观察信号</h2>
+  <p class="note">三种情形，我给的概率：<b>55% 高开震荡分化 / 28% 高开冲高回落 / 17% 单边走强</b>。核心矛盾不在指数，在「昨天被砸 244 亿的科技链，今天敢不敢接」。<b>注意入场成本</b>：中际旭创昨日 -7.02%、新易盛 -8.10%，今天若高开 4% 以上，等于把昨天的跌幅收回去一半，这个位置追高的风险收益比已经很差。</p>
+
+  <div class="sig">
+    <div class="t">信号 ①｜前 30 分钟成交 ≥ 6,900 亿</div>
+    <div class="d">昨日 1.9175 万亿的 36%，是判断「有没有增量」的第一道闸。</div>
+    <div class="thr">≥ 6,900 亿 = 增量回来，修复成立，可持股过午；<b>5,500–6,900 亿 = 存量博弈</b>，只做开盘半小时最强的 1-2 个板块，不做扩散；<b>&lt; 5,500 亿 = 缩量反抽</b>，一律按冲高回落处理，10:00 前减仓。</div>
+  </div>
+
+  <div class="sig">
+    <div class="t">信号 ②｜中际旭创 10:00 前站上 520 且不破开盘价</div>
+    <div class="d">昨收 494.81，昨日最高 521.55。<b>520 是「昨日全部套牢盘解套」的位置</b>，也是判断这轮修复是真承接还是纯情绪的唯一硬标尺。同步看新易盛昨收 220.92，站上 233（昨日最高区）为强。</div>
+    <div class="thr">若高开后 10 分钟内跌回昨收下方、或 10:00 前翻绿 → <b>说明 A 股不认这条映射</b>，光模块、CPO、存储全部按冲高回落处理，指数当日高点大概率在 9:35 之前出现。</div>
+  </div>
+
+  <div class="sig">
+    <div class="t">信号 ③｜科创50 守 1,361.19（昨日最低）+ 半导体设备指数转正</div>
+    <div class="d">昨日科创50 -3.54%，收 1,371.68、最低 1,361.19，收盘离最低只有 0.76%。<b>这个位置零缓冲，任何低开都直接创阶段新低。</b>设备端昨日主力流出 160 亿，今天必须看到资金回流才算修复。</div>
+    <div class="thr">科创50 站稳 1,390（昨日开盘）且设备指数 &gt; 0 = 修复有效；跌破 1,361.19 且 30 分钟内收不回 = <b>修复失败，转为防守</b>，先看 1,353.14。另一条辅助线：银行是否继续涨（昨日 +0.11%），银行续涨 = 资金还在防守，成长的空间就有限。</div>
+  </div>
+
+  <div class="box">
+    <div class="t">逻辑落点</div>
+    <div class="item">隔夜最强的三条线，在 A 股的映射强度排序是：<b>存储（美光 +5.96、海力士 +5.12、闪迪 +4.50、西数 +4.85）&gt; 光模块/CPO（Coherent +9.57、康宁 +8.81、Ciena +7.13、迈威尔 +6.03、Lumentum +5.38，且有合并事件）&gt; 半导体设备（费半 +4.71 带动，缺个股级催化）</b>。按「有事件 &gt; 有价格 &gt; 只有 beta」的顺序，今天优先做前两条。</div>
+    <div class="item">第二条腿是<b>石油石化</b>。油轮触雷是硬供给事件，WTI +4.87%，而 A 股这条线昨天涨幅是 0（申万石油石化 -0.00%），属于「催化在前、股价没动」。这类组合在历史上当天的赔率最好。</div>
+    <div class="item">第三条腿是<b>稀土永磁</b>。昨日主力净流入 20.71 亿全市场第一、涨停潮、三季报净利 +136%，是「资金 + 业绩 + 政策」三条同时成立的方向。风险是昨天已经涨了 10%，今天是第二天，只做首板不做接力。</div>
+  </div>
+
+  <h2><span class="num">07</span>关键点位</h2>
+  <table>
+    <thead><tr><th>指数</th><th class="num">昨收</th><th class="num">上方阻力</th><th class="num">下方支撑</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td><b>上证指数</b></td><td class="num">3,653.22</td><td class="num">3,667.18 / 3,700 / 3,720</td><td class="num">3,640.41 / 3,620 / 3,600</td><td>昨日收在开盘上方、但离最高点 14 点，属「没跌透也没走强」；3,667 是昨日最高，站上才算修复</td></tr>
+      <tr><td><b>创业板指</b></td><td class="num">2,469.09</td><td class="num">2,500 / 2,528.00 / 2,542.18</td><td class="num">2,459.68 / 2,430 / 2,400</td><td>2,500 是整数关 + 昨日跳空缺口下沿区；跌破 2,459.68 则两日反弹结构破坏</td></tr>
+      <tr><td><b>科创 50</b></td><td class="num">1,371.68</td><td class="num">1,390.12 / 1,407.01 / 1,422.00</td><td class="num">1,361.19 / 1,353.14 / 1,332.43</td><td>收离最低仅 0.76%，<b>支撑零缓冲</b>；1,407 是昨日最高，也是这轮反弹的中继点</td></tr>
+    </tbody>
+  </table>
+  <p class="note">三个指数昨天全部收在<b>开盘价下方、且离全天最低不远</b>（上证收 3,653.22 vs 最低 3,640.41，创业板收 2,469.09 vs 最低 2,459.68，科创50 收 1,371.68 vs 最低 1,361.19）。这和 12/01 那次「收盘=全天最高」正好相反：<b>昨天的平均成本在收盘价上方，今天高开就是给昨天抄底的人解套</b>。这种结构下，高开的持续性取决于第一小时的换手，追高的容错率低。</p>
+
+  <h2><span class="num">08</span>今日事件日历</h2>
+  <table>
+    <thead><tr><th>时间</th><th>事件</th><th>看点</th></tr></thead>
+    <tbody>
+      <tr><td>09:20</td><td>央行公开市场操作</td><td>今日到期 18,970 亿（13,970 亿隔夜 + 5,000 亿 7 天），历史级单日到期量，续作规模决定资金面松紧</td></tr>
+      <tr><td>09:30</td><td>新股申购：邦泽创科（920113，北交所）</td><td>—</td></tr>
+      <tr><td>全天</td><td><b>新股上市：傲拓科技（688845，科创板）</b></td><td>科创板新股，关注开盘溢价对次新情绪的带动</td></tr>
+      <tr><td>上午</td><td>李强与全球主要国际经济组织负责人「1+10」对话会（厦门）</td><td>主题「以创新推动持续增长，以开放促进共同发展」</td></tr>
+      <tr><td>10:00</td><td>国台办例行新闻发布会</td><td>两岸热点</td></tr>
+      <tr><td>10:00</td><td>国新办发布会：《残疾人权利公约》20 周年白皮书</td><td>—</td></tr>
+      <tr><td>开市起</td><td><b>科蓝软件复牌并变更为「ST科蓝」</b></td><td>年报虚假记载，2 连板后戴帽；ST 板块情绪观察点</td></tr>
+      <tr><td>开市起</td><td>ST沈化停牌一天（明日复牌为「沈阳化工」）；ST创意复牌为「创意信息」</td><td>摘帽与戴帽同日，ST 内部分化</td></tr>
+      <tr><td>至 10:30</td><td>纳指 ETF 国泰/华泰柏瑞/华夏/汇添富 停牌</td><td>溢价管理，复牌后看跌幅是否收敛</td></tr>
+      <tr><td>14:30</td><td>PICO Space Pro 新品发布会（线上）</td><td>XR/消费电子</td></tr>
+      <tr><td>19:00</td><td>比亚迪方程豹「鲨鱼」皮卡上市（成都）</td><td>比亚迪产业链</td></tr>
+      <tr><td>全天</td><td>上海国际汽车零配件展（至 12/5）、第七届热管理产业大会（深圳，至 12/4）</td><td>汽零、液冷/热管理</td></tr>
+      <tr><td>—</td><td>解禁 40.8 亿（7 家）</td><td>深粮控股 37.51 亿 / 56.9% 股本，其余单家均不足 2 亿</td></tr>
+      <tr><td>16:40</td><td>欧洲央行行长拉加德讲话（阿姆斯特丹）</td><td>欧元汇率与欧美利率路径</td></tr>
+      <tr><td>18:00</td><td>欧元区 10 月失业率</td><td>—</td></tr>
+      <tr><td>21:15</td><td><b>美国 11 月 ADP 就业</b></td><td>本周五非农的前哨，直接决定 12/8-9 议息的定价</td></tr>
+      <tr><td>23:30</td><td>美国 EIA 原油库存（至 11/27 周）</td><td>油价 +4.87% 之后，库存是二次确认</td></tr>
+      <tr><td>本周五</td><td>美国 11 月非农</td><td>议息前最后一份就业数据，本周最大变量</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p><b>数据来源</b>：同花顺 iFinD 指数与个股 basic_info（上证 / 深成 / 创业板 / 科创50 / 北证50 开高低收与成交额，中际旭创、新易盛、北方稀土个股行情）；中央社（道指 / 标普 / 纳指 / 费半点位与点数）；华尔街见闻早餐 12/2（欧股 STOXX、美债全期限、油金铜铝、美元、BTC）；每日经济新闻与 21 财经（KOSPI / 日经开盘与最新值、A50 夜盘 13,044、金龙 -0.03%、个股涨跌）；腾讯新闻「国际金融要情 12/2」（霍尔木兹三艘油轮触雷、A 股收官数据）；央广财经早报 12/2（欧股三大指数、COMEX 金银、ISM 55.4%、虚拟电厂指引、CBAM 征求意见）；东方财富投资日历 12/2（逆回购到期、新股、停复牌、LME 铝仓单、ADP / EIA 时间）；财联社投资日历（1+10 对话会、汽配展、热管理大会、PICO）；中国证券报（申万一级行业涨跌、两融与 ETF 分歧、创业板拖累点数）；上海证券报（稀土与 MLCC 个股、成交 19,175 亿）；同花顺「有色逆势吸金」（主力净流入 / 流出前五、涨跌家数、涨停跌停）；Wind（解禁明细）；Yahoo Finance（VIX 收盘 19.26）。</p>
+    <p><b>口径说明</b>：① VIX 存在 19.26（Yahoo，-12.30%）与 21.02（东财财富号复盘）两个口径，差距较大，正文并列不做取舍；② 成交额 1.9175 万亿（沪深北）/ 1.92 万亿（中证报，减 4,296 亿）/ 1.90 万亿（腾讯，减 4,241 亿）三个口径；③ 申万一级行业涨跌幅存在中证报（房地产 +1.32、传媒 -3.61、电子 -2.32）与 iFinD（房地产 +1.00、传媒 -3.80、电子 -1.78）两个口径，正文取中证报；④ 白银期现方向相反（期货 -0.34%、现货 +0.48%），已并列；⑤ 布伦特存在 94.79（2 月合约，+4.81%）与 94.64（当月连续）两个口径；⑥ 北证50 / 沪深300 / 上证50 / 科创综指 / 金龙指数的部分字段与 FTSE 100 点位未获取，已如实标注，未做任何倒推。</p>
+    <p>以上为信息梳理，不构成投资建议。数据均来自公开来源，可能存在延迟与口径差异，交易决策请自行核实。</p>
+  </footer>
+
+</div>
+</body>
+</html>
