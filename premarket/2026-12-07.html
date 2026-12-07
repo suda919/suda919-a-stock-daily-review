@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股盘前简报 · 2026年12月7日</title>
+<style>
+  * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 0 0 40px;
+    background: #F5F5F3;
+    color: #1D1D1F;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 14px; }
+
+  header { padding: 26px 0 16px; border-bottom: 2px solid #1D1D1F; }
+  .kicker { font-size: 12px; letter-spacing: 2px; color: #6E6E73; text-transform: uppercase; }
+  h1 { font-size: 27px; line-height: 1.25; margin: 6px 0 8px; font-weight: 700; letter-spacing: -0.5px; }
+  .meta { font-size: 12.5px; color: #6E6E73; }
+
+  .hero {
+    background: #FFFFFF; border: 1px solid #E3E3E0; border-left: 4px solid #1D1D1F;
+    border-radius: 4px; padding: 18px 18px 16px; margin: 20px 0 10px;
+  }
+  .hero .tag { font-size: 11.5px; letter-spacing: 1.5px; color: #6E6E73; }
+  .hero .one { font-size: 19px; font-weight: 700; line-height: 1.55; margin: 6px 0 10px; letter-spacing: -0.2px; }
+  .hero p { margin: 0 0 8px; font-size: 14.5px; color: #3A3A3C; }
+  .hero p:last-child { margin-bottom: 0; }
+
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 16px; font-weight: 700; margin: 0 0 12px;
+    padding-bottom: 7px; border-bottom: 1px solid #D8D8D4; letter-spacing: 0.5px;
+  }
+  h2 .n { color: #A1A1A6; font-weight: 500; margin-right: 7px; font-size: 13px; }
+  h3 { font-size: 14px; font-weight: 700; margin: 18px 0 8px; color: #1D1D1F; }
+  h3:first-of-type { margin-top: 10px; }
+
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+  table.narrow { min-width: 0; }
+  th {
+    text-align: right; font-weight: 600; font-size: 12px; color: #6E6E73;
+    padding: 8px 8px; border-bottom: 1px solid #1D1D1F; white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; }
+  td {
+    padding: 9px 8px; border-bottom: 1px solid #E6E6E2;
+    text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  tr:last-child td { border-bottom: none; }
+  .up { color: #E24B4A; }
+  .down { color: #1A8F4A; }
+  .flat { color: #6E6E73; }
+  .sub { color: #8A8A8E; font-size: 12px; }
+
+  .kpis { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .kpi {
+    flex: 1 1 130px; background: #FFFFFF; border: 1px solid #E3E3E0;
+    border-radius: 4px; padding: 10px 12px;
+  }
+  .kpi .k { font-size: 11.5px; color: #6E6E73; }
+  .kpi .v { font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi .s { font-size: 11.5px; color: #8A8A8E; margin-top: 1px; }
+
+  .cols { display: flex; gap: 12px; flex-wrap: wrap; }
+  .col { flex: 1 1 320px; }
+  .col h3 { margin-top: 0; }
+  .box { background: #FFFFFF; border: 1px solid #E3E3E0; border-radius: 4px; padding: 4px 14px 8px; }
+  .box ul { margin: 8px 0; padding-left: 18px; }
+  .box li { margin-bottom: 9px; font-size: 14px; line-height: 1.65; }
+  .box li:last-child { margin-bottom: 2px; }
+  .box li b { font-weight: 600; }
+
+  .dirs { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .dir { flex: 1 1 300px; background: #FFFFFF; border: 1px solid #E3E3E0; border-radius: 4px; padding: 12px 14px; }
+  .dir .t { font-size: 12px; color: #6E6E73; letter-spacing: 1px; margin-bottom: 6px; }
+  .dir p { margin: 0 0 7px; font-size: 14px; }
+  .dir p:last-child { margin-bottom: 0; }
+  .dir em { font-style: normal; font-weight: 700; }
+
+  ol.sig { margin: 0; padding-left: 0; list-style: none; counter-reset: s; }
+  ol.sig li {
+    counter-increment: s; position: relative; padding: 11px 12px 11px 44px;
+    background: #FFFFFF; border: 1px solid #E3E3E0; border-radius: 4px; margin-bottom: 8px;
+    font-size: 14px; line-height: 1.65;
+  }
+  ol.sig li::before {
+    content: counter(s); position: absolute; left: 12px; top: 11px;
+    width: 22px; height: 22px; border-radius: 50%; background: #1D1D1F; color: #fff;
+    font-size: 12px; font-weight: 700; text-align: center; line-height: 22px;
+  }
+  ol.sig li b { font-weight: 700; }
+
+  ul.ev { margin: 0; padding-left: 0; list-style: none; }
+  ul.ev li {
+    padding: 9px 0 9px 14px; border-bottom: 1px solid #E6E6E2;
+    font-size: 14px; position: relative; line-height: 1.65;
+  }
+  ul.ev li::before { content: ""; position: absolute; left: 0; top: 17px; width: 5px; height: 5px; border-radius: 50%; background: #C7C7CC; }
+  ul.ev li:last-child { border-bottom: none; }
+  ul.ev li b { font-weight: 600; }
+  .tm { display: inline-block; min-width: 52px; color: #6E6E73; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+  .note { background: #FAFAF8; border: 1px solid #E8E8E4; border-radius: 4px; padding: 10px 14px; font-size: 13px; color: #5A5A5E; margin: 10px 0 0; }
+
+  footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid #D8D8D4; font-size: 12px; color: #8A8A8E; line-height: 1.75; }
+  footer b { color: #6E6E73; font-weight: 600; }
+
+  @media (max-width: 480px) {
+    body { font-size: 14.5px; }
+    h1 { font-size: 22px; }
+    .hero .one { font-size: 17px; }
+    table { font-size: 13.5px; }
+    th, td { padding: 8px 6px; }
+    .kpi { flex: 1 1 45%; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12px; padding: 0; }
+    .wrap { max-width: 100%; padding: 0; }
+    header { padding-top: 0; }
+    section { margin-top: 18px; page-break-inside: avoid; }
+    .hero, .kpi, .box, .dir, ol.sig li { border-color: #ccc; }
+    .tw { overflow: visible; }
+    table { min-width: 0; font-size: 10.5px; }
+    h1 { font-size: 19px; }
+    h2 { font-size: 13px; }
+    footer { font-size: 9.5px; }
+    @page { margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">A股盘前简报 · Premarket Brief</div>
+  <h1>费半崩的是叙事，A50 涨的是定价</h1>
+  <div class="meta">2026年12月7日 星期一 · 数据截至 08:48（北京时间）· 距开盘约 40 分钟</div>
+</header>
+
+<div class="hero">
+  <div class="tag">一句话结论</div>
+  <div class="one">低开但不崩 —— 今天跌的是三条链，指数有 3600 和 8000 亿 ETF 托着。做结构，不做方向。</div>
+  <p>主要矛盾：同一夜里，费城半导体指数 <span class="down">−6.40%</span> 报 9,362.48、英伟达 <span class="down">−7.81%</span>，而富时 A50 期指夜盘 <span class="up">+0.32%</span> 报 12,775、今晨 12,780 <span class="up">+0.06%</span>，纳指期货平盘，日韩今早双双高开修复（KOSPI <span class="up">+1.90%</span> 开、日经 <span class="up">+0.77%</span> 开）。<b>外资给出的定价是：这是美国 AI 叙事自己的出清，不是全球风险资产的重新定价。</b></p>
+  <p>所以今天的核心不是「跌不跌」，是「跌在哪里」。三处抛压各自独立、叠加在一起：<b>GPU／半导体</b>（费半 −6.40% ＋ 摩尔线程今日 506.72 亿元、39.55% 股本解禁）、<b>量子／抗量子</b>（七家公司同一晚发风险提示，进入退潮期）、<b>光模块／CPO</b>（Lumentum −5.68%、Coherent −9.55%、迈威尔 −5.91%，全球共振）。</p>
+  <p>还有一条周末新增的、被低估的利空：证监会「老鼠仓」新规首次把<b>程序化交易的因子模型参数、算法逻辑、风控阈值</b>纳入未公开信息范畴 —— 打在量化与小微盘上，北证 50 上周五 <span class="down">−5.73%</span> 已在提前反应。</p>
+</div>
+
+<section>
+  <h2><span class="n">01</span>隔夜外围 · 美股「黑色星期五」</h2>
+  <div class="tw">
+    <table>
+      <tr><th>指数</th><th>收盘</th><th>涨跌点</th><th>涨跌幅</th></tr>
+      <tr><td>道琼斯工业</td><td>50,760.79</td><td class="down">−396.08</td><td class="down">−0.77%</td></tr>
+      <tr><td>标普 500</td><td>7,297.07</td><td class="down">−108.91</td><td class="down">−1.47%</td></tr>
+      <tr><td>纳斯达克综合</td><td>24,186.78</td><td class="down">−586.24</td><td class="down">−2.37%</td></tr>
+      <tr><td>费城半导体（SOX）</td><td>9,362.48</td><td class="down">−639.82</td><td class="down">−6.40%</td></tr>
+      <tr><td>VIX 恐慌指数</td><td>21.67</td><td class="up">+3.21</td><td class="up">+17.39%</td></tr>
+      <tr><td>纳斯达克中国金龙</td><td>—</td><td>—</td><td class="down">−1.08%</td></tr>
+    </table>
+  </div>
+  <div class="note">周线维度几乎持平：道指 −0.03%、标普 −0.01%、纳指 +0.24%。<b>跌势集中在科技板块内部的获利了结，是高位拥挤交易的定向出清，不是系统性熊市信号。</b>VIX 盘中最高 22.42，收在 21.67，未破 11 月高点。</div>
+
+  <h3>关键个股（12月4日收盘）</h3>
+  <div class="tw">
+    <table>
+      <tr><th>标的</th><th>涨跌幅</th><th>备注</th></tr>
+      <tr><td>英伟达 NVDA</td><td class="down">−7.81%</td><td>11/20 以来最大跌幅，盘后再 <span class="down">−5.19%</span> 至 133.62</td></tr>
+      <tr><td>ARM</td><td class="down">−10.15%</td><td>跌幅最深</td></tr>
+      <tr><td>AMD</td><td class="down">−8.01%</td><td>—</td></tr>
+      <tr><td>甲骨文 ORCL</td><td class="down">−9.53%</td><td>跌破 100 美元，5 年期 CDS 创纪录 385bp</td></tr>
+      <tr><td>英特尔 INTC</td><td class="down">−7%以上</td><td>—</td></tr>
+      <tr><td>SK 海力士</td><td class="down">−5.77%</td><td>传放弃纽约州 450 亿美元 NAND 厂计划</td></tr>
+      <tr><td>Lumentum</td><td class="down">−5.68%</td><td>光通信</td></tr>
+      <tr><td>迈威尔 MRVL</td><td class="down">−5.91%</td><td>光通信</td></tr>
+      <tr><td>台积电 ADR</td><td class="down">−4.69%</td><td>—</td></tr>
+      <tr><td>美光 MU</td><td class="down">−4.47%</td><td>—</td></tr>
+      <tr><td>博通 AVGO</td><td class="down">−4%以上</td><td>—</td></tr>
+      <tr><td>微软 MSFT</td><td class="down">−3.62%</td><td>8 月以来收盘新低</td></tr>
+      <tr><td>特斯拉 TSLA</td><td class="down">−3.32%</td><td>周末 FSD 在中国大陆正式推送</td></tr>
+      <tr><td>谷歌 GOOGL</td><td class="down">−2.12%</td><td>—</td></tr>
+      <tr><td>苹果 AAPL</td><td class="down">−0.30%</td><td>—</td></tr>
+      <tr><td>Meta</td><td class="down">−0.27%</td><td>—</td></tr>
+      <tr><td>闪迪 SNDK</td><td class="up">+1.33%</td><td>存储链唯一逆势</td></tr>
+      <tr><td>Anthropic（未上市）</td><td class="up">+4%以上</td><td>七连涨，续创上市新高</td></tr>
+    </table>
+  </div>
+  <div class="note">导火索两条：①《华尔街日报》报道 OpenAI 11 月年化营收约 500 亿美元、两月原地踏步，比内部季度目标低近 20%，原 300 亿美元融资最终到账仅约 110 亿；②英伟达向 SEC 提交延期通知，无法按期报送 10-Q，并披露财务报告内控重大缺陷。叠加 11 月非农就业减少 0.6 万人（预期 +9 万），失业率却降至 4%。</div>
+
+  <h3>隔夜欧股</h3>
+  <div class="tw">
+    <table>
+      <tr><th>指数</th><th>收盘</th><th>涨跌点</th><th>涨跌幅</th></tr>
+      <tr><td>英国富时 100</td><td>10,976.26</td><td class="up">+54.01</td><td class="up">+0.49%</td></tr>
+      <tr><td>德国 DAX</td><td>25,934.14</td><td class="up">+108.15</td><td class="up">+0.42%</td></tr>
+      <tr><td>法国 CAC 40</td><td>8,347.40</td><td class="down">−18.19</td><td class="down">−0.22%</td></tr>
+    </table>
+  </div>
+  <div class="note">欧股基本持平、DAX 与富时还收了红 —— 同一时段欧洲没跟着美国杀芯片，进一步说明这是「美国 AI 内部事件」，不是全球风偏崩塌。</div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>商品 · 汇率 · 利率</h2>
+  <div class="tw">
+    <table>
+      <tr><th>品种</th><th>报价</th><th>变动</th><th>读数含义</th></tr>
+      <tr><td>伦敦金现</td><td>3,794.89 美元/盎司</td><td class="up">+61.22 / +1.64%</td><td>避险买盘，站上 3,800 附近</td></tr>
+      <tr><td>COMEX 黄金</td><td>3,807.80 美元/盎司</td><td class="up">+36.90 / +0.98%</td><td>周涨约 4%</td></tr>
+      <tr><td>COMEX 白银</td><td>46.29 美元/盎司</td><td class="down">−0.09 / −0.20%</td><td>高位滞涨，未跟金</td></tr>
+      <tr><td>WTI 原油（1月）</td><td>83.15 美元/桶</td><td class="down">−1.43%</td><td>库存增加压过地缘</td></tr>
+      <tr><td>布伦特原油（2月）</td><td>91.63 美元/桶</td><td class="down">−1.41%</td><td>—</td></tr>
+      <tr><td>美元指数</td><td>104.899</td><td class="down">−0.13%</td><td>终结六连涨</td></tr>
+      <tr><td>10 年期美债收益率</td><td>5.021%</td><td class="down">−5.5bp</td><td>非农后一度下探</td></tr>
+      <tr><td>2 年期美债收益率</td><td>4.804%</td><td class="down">−5.6bp</td><td>—</td></tr>
+      <tr><td>离岸人民币 CNH</td><td>6.6713</td><td class="down">贬 130 点</td><td>在岸 6.6710，贬 117 点</td></tr>
+      <tr><td>LME 铜</td><td>12,342 美元/吨</td><td class="down">−82 美元</td><td>仍在历史高位区</td></tr>
+      <tr><td>富时 A50 期指</td><td>12,775（夜盘）</td><td class="up">+0.32%</td><td>今晨 12,780，<span class="up">+0.06%</span></td></tr>
+      <tr><td>比特币</td><td>约 44,772 美元</td><td class="down">周末最低 41,311</td><td>四天跌约 2 万美元，年内近 −50%</td></tr>
+    </table>
+  </div>
+  <div class="note"><b>这张表里最该读的是最后第二行。</b>费半 −6.40% 的同一个夜里，A50 期指夜盘反而收涨 0.32%、今晨继续微涨 —— 离岸资金没有跟着恐慌定价 A 股。同时黄金 +1.64%、美元与 10Y 收益率同步回落，是典型的「杀拥挤多头、不杀风险偏好」。周末地缘新增变量：美军一架 F-16 在霍尔木兹海峡附近坠毁、伊朗 5 日宣称击落 —— 今晨油盘存在补涨风险溢价的可能，油气方向不确定性上升。</div>
+</section>
+
+<section>
+  <h2><span class="n">03</span>今早亚太 · 修复，但高开在走弱</h2>
+  <div class="tw">
+    <table>
+      <tr><th>指数</th><th>开盘</th><th>开盘涨幅</th><th>最新涨幅</th></tr>
+      <tr><td>日经 225</td><td>60,407.23</td><td class="up">+0.77%</td><td class="up">+0.91%</td></tr>
+      <tr><td>韩国 KOSPI</td><td>5,341.38</td><td class="up">+1.90%</td><td class="up">+1.10%</td></tr>
+    </table>
+  </div>
+  <div class="note">上周五这两个市场分别 <span class="down">−2.70%</span> 与 <span class="down">−5.02%</span>（韩交所两次启动 Sidecar 暂停程序化卖盘），今早是超跌反弹。<b>但注意结构：KOSPI 高开 +1.90% 已回落到 +1.10%，日经反而从 +0.77% 抬到 +0.91% —— 韩国半导体权重更大、修复更不坚决。</b>这提示 A 股半导体链条今天大概率是「低开→抽一下→再走弱」，不是一次性出清。</div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>昨夜今晨·国内消息面</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>利好 / 托底</h3>
+      <div class="box">
+        <ul>
+          <li><b>「国家队」护盘首次被量化。</b>10 月初以来股票型 ETF 净申购近 <span class="up">8,000 亿元</span>、总规模增至 3.1 万亿元，其中 11/27 国常会以来增超 2,000 亿元；上市公司回购增持实施超 600 亿元，约 1,400 亿元额度在途；11/30 融资保证金降至 80% 后，4 个交易日融资余额增 <span class="up">932 亿元</span>、新增融资买入约 1,900 亿元，理论上还可释放近 4,000 亿元。</li>
+          <li><b>证监会 12/6 定调「提高上市公司投资价值」。</b>公司治理专项行动八项任务继续扩面，新增分红监管、收购监管、审计轮换、信息披露低级错误监管。年内已督促 37 家公司大股东归还占用资金超 196 亿元，违规占用较峰值减少 98%。</li>
+          <li><b>中央经济工作会议本周大概率召开。</b>按惯例政治局会议多在 12/6—12/9、中央经济工作会议多在 12/8—12/15，本周是政策预期的最后窗口。（此为机构按历史规律推算，非官方日程）</li>
+          <li><b>银行分红潮 + 存款降息。</b>中国银行每股派 0.119 元共 383.43 亿元、交通银行每股派 0.168 元共 148.45 亿元、招商银行约 263 亿元，12/10 股权登记；江苏银行北京地区 3 年期定存 1.75%→1.6%、5 年期 1.6%→1.5%。分红率上、负债成本下，红利资产最舒服的组合。</li>
+          <li><b>商业航天「政策 + 事件」双催化。</b>国家航天局 12/6 发布《重复使用运载火箭标准体系（1.0 版）》（10 个一级板块、65 个二级分支），首批商业航天公共试验平台目录同步公布；第十六届中国航展今日珠海开幕（12/7—13）。</li>
+          <li><b>恒生科技指数今日生效扩容，30 只→50 只。</b>新纳入中际旭创、立讯精密、胜宏科技、宁德时代、澜起科技、壁仞科技、优必选等 20 只，带动被动产品调整约 12% 持仓。</li>
+          <li><b>国产算力「软的一侧」有真进展。</b>中电信发布 285B 参数 MoE 模型 Xing4.1-Preview，基于昇腾超节点 8,192 张 NPU 训练；摩尔线程 MTT S5000 实现单体集群 20,000 卡交付并全部点亮。</li>
+          <li><b>产业与个股：</b>特斯拉 FSD 在中国大陆正式推送、首批适配 10 款车型（智驾链）；豪威集团 84.29 亿元收购南京镭芯光电 99.17%（剑桥科技转让收益不超 8.53 亿元）；快意电梯 4.68 亿元收购江木智能 60%（CPO／高速光模块测试设备）；国泰集团拟回购 5,000 万—1 亿元；*ST 利源实控人拟增持不低于 5,000 万元。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <h3>利空 / 需警惕</h3>
+      <div class="box">
+        <ul>
+          <li><b>量化被装进「老鼠仓」的射程 —— 本次最被低估的一条。</b>证监会 12/4 就《利用未公开信息交易案件行政处罚实施规则（征求意见稿）》征求意见，<b>首次将程序化交易的因子模型参数、算法交易逻辑、风控阈值纳入「未公开信息」范畴</b>，并把私募销售机构、托管人、投顾及从业人员纳入规制。直接影响：合规成本上升、策略外泄风险定价上升，部分机构会主动降频降杠杆 → 传导到盘面就是小微盘与量化重仓股流动性变差。北证 50 上周五 <span class="down">−5.73%</span>、中证 1000ETF <span class="down">−4.05%</span> 已在提前反应。</li>
+          <li><b>量子／抗量子密码：七家公司同一晚发风险提示。</b>格尔软件（5 天 4 板）、大唐电信（3 连板）、三未信安、电科网安、神州信息、吉大正元、国芯科技，措辞结构几乎一致（收入占比极小／仍处预研／未规模化／无相关收入）。同时有报道称 NSA 正考虑对 AI 行业涉密码学工作实施广泛限制。<b>一个板块被监管同时按七次，历史上没有一次是一天结束的 —— 这是退潮期，不是回调期。</b></li>
+          <li><b>今日解禁是最大的单日变量，且高度集中。</b>今日 12 家公司解禁合计 <span class="down">596.39 亿元</span>，其中<b>摩尔线程-U 一家 506.72 亿元</b>，解禁 1.86 亿股、占总股本 39.55%（首发原股东 + 战略配售）。多家国资股东已表态不减持 —— 但「表态」不等于「不卖」，这仍是今天唯一能单独砸出一个板块的量。</li>
+          <li><b>AI 硬件的海外定价链没修好。</b>英伟达 10-Q 延期未决，12/10 还要出席美国众议院情报委员会闭门听证（美司法部长 12/6 称「无证据显示其涉嫌犯罪」，是弱对冲而非消除）；SK 海力士传放弃 450 亿美元 NAND 厂计划 —— 存储链的资本开支叙事出现反向信号。</li>
+          <li><b>美联储 12/9 议息，市场仍押 25bp 加息。</b>非农负增长都没改变加息定价，「滞胀式紧缩」叙事未破，分母端压力仍在。特朗普 12/6 公开喊话「大幅降息」，白宫与美联储对立加剧政策不确定性。</li>
+          <li><b>央行今日大额到期：</b>2,230 亿元隔夜逆回购 + 5,000 亿元 3 个月买断式逆回购到期，需看续作力度，是今日流动性边际的直接观察点。</li>
+          <li><b>加密崩盘的外溢。</b>比特币周末最低 41,311 美元、年内近 −50%，52 万人爆仓约 38 亿美元。中信证券提示：加密巨震正在放大全球流动性担忧、压制风险偏好，建议组合降波、聚焦低波动杠铃中段。</li>
+          <li><b>微短剧强监管落地</b>（红果清理「重生／甜宠／穿越」等分类标签），AI 短剧、传媒继续承压。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">05</span>昨日 A 股 · 放量普跌，只剩三个板块收红</h2>
+  <div class="tw">
+    <table>
+      <tr><th>指数</th><th>收盘</th><th>涨跌幅</th><th>开／高／低</th><th>振幅</th></tr>
+      <tr><td>上证指数</td><td>3,618.69</td><td class="down">−1.24%</td><td>3,685.62 / 3,685.62 / 3,607.62</td><td>2.13%</td></tr>
+      <tr><td>深证成指</td><td>10,701.06</td><td class="down">−3.03%</td><td>11,090.49 / 11,147.61 / 10,701.06</td><td>4.05%</td></tr>
+      <tr><td>创业板指</td><td>2,354.09</td><td class="down">−4.48%</td><td>2,483.87 / 2,502.82 / 2,354.09</td><td>6.03%</td></tr>
+      <tr><td>科创 50</td><td>1,361.08</td><td class="down">−1.60%</td><td>1,408.16 / 1,416.28 / 1,356.61</td><td>4.31%</td></tr>
+      <tr><td>北证 50</td><td>829.12</td><td class="down">−5.73%</td><td>882.23 / 888.93 / 829.12</td><td>6.80%</td></tr>
+      <tr><td>沪深 300</td><td>4,005.79</td><td class="down">−1.33%</td><td>4,085.97 / 4,085.97 / 3,992.69</td><td>2.30%</td></tr>
+      <tr><td>上证 50</td><td>—</td><td class="down">−0.34%</td><td>—</td><td>—</td></tr>
+    </table>
+  </div>
+  <div class="note"><b>关键形态：上证是「开盘即最高、一路阴跌」；深成、创业板、北证 50 全部收在全天最低点，创业板单日 −4.48%、振幅 6.03%。这是「没有抵抗的下跌」，不是洗盘。</b>权重与小盘的背离极致：上证 50 −0.34%、沪深 300 −1.33%，而北证 50 −5.73%。</div>
+
+  <h3>情绪读数</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="k">涨跌家数比</div><div class="v">460 : 5,096</div><div class="s">平盘 26 家 · 约 1 : 11</div></div>
+    <div class="kpi"><div class="k">涨停 / 跌停</div><div class="v">56 / 62</div><div class="s">涨停少于跌停，情绪冰点</div></div>
+    <div class="kpi"><div class="k">炸板率</div><div class="v">33.33%</div><div class="s">曾涨停 84、炸板 28</div></div>
+    <div class="kpi"><div class="k">两市成交</div><div class="v">2.04 万亿</div><div class="s">放量 3,959 亿，环比 +24.1%</div></div>
+    <div class="kpi"><div class="k">两融余额</div><div class="v">2.24 万亿</div><div class="s">截至 12/3，仍在上行</div></div>
+  </div>
+  <div class="note">放量下跌 + 涨停少于跌停 + 33% 炸板率，三项同时出现，是典型的<b>恐慌性获利了结</b>。但两融没减、ETF 在净申购 —— 杠杆和「国家队」都没跑，跑的是前期拥挤的题材盘。这个组合决定了今天大概率是「跌不深、但也弹不高」。</div>
+
+  <h3>板块与权重</h3>
+  <div class="tw">
+    <table>
+      <tr><th>方向</th><th>表现</th><th>原因</th></tr>
+      <tr><td>仅收红的 3 个板块</td><td class="up">家用电器 / 食品饮料 / 银行</td><td>31 个申万一级行业中仅此三个</td></tr>
+      <tr><td>通信</td><td class="down">−6% 以上</td><td>CPO／光模块，天孚通信、光库科技、光迅科技大跌</td></tr>
+      <tr><td>社会服务 / 轻工 / 基础化工 / 建材 / 有色</td><td class="down">跌幅超 3%</td><td>12 个板块跌幅超 3%</td></tr>
+      <tr><td>电子 / 电力设备 / 机械设备</td><td class="down">跌近 4%</td><td>半导体、锂电、AI 硬件</td></tr>
+      <tr><td>贵州茅台</td><td class="up">1,513.00 / +1.89%</td><td>收复 1,500 元，创近 10 个月新高</td></tr>
+      <tr><td>中信银行 / 建设银行</td><td class="up">+3.68% / +3.14%</td><td>尾盘银行震荡拉升</td></tr>
+      <tr><td>金徽酒 / 长虹美菱 / 小熊电器</td><td class="up">涨停</td><td>白酒与家电两条防御线</td></tr>
+    </table>
+  </div>
+  <div class="note">盘面还活跃过的：网络安全、量子科技、华为产业链。其中量子科技上周是主线，本周一已被七家风险提示终结 —— <b>周五的强势板块今天要按「退潮」处理。</b></div>
+</section>
+
+<section>
+  <h2><span class="n">06</span>今日推演 · 承压与受益</h2>
+  <p style="margin:0 0 4px;font-size:14.5px;">核心判断：<b>指数温和、个股剧烈。</b>上证有 3,600 与 8,000 亿 ETF 托着，下方空间受限；但量子、GPU、光模块三条链各自去承受抛压，钱会流向跟 AI 无关的地方。</p>
+
+  <div class="dirs">
+    <div class="dir">
+      <div class="t">承压方向（回避，不接不抄）</div>
+      <p><em>GPU ／ 半导体芯片</em> —— 费半 −6.40%、ARM −10.15%、AMD −8.01% 的海外映射，叠加摩尔线程今日 506.72 亿元／39.55% 股本解禁。内外双杀，且解禁是今天唯一能砸出一个板块的量级。</p>
+      <p><em>量子 ／ 抗量子密码</em> —— 七家同日风险提示 + NSA 拟限制，双重压制。历史规律：监管同时按一批，退潮以周计，不以日计。</p>
+      <p><em>光模块 ／ CPO</em> —— Lumentum −5.68%、Coherent −9.55%、迈威尔 −5.91%，全球共振。恒生科技今日纳入中际旭创带来的被动买盘，不足以对冲海外板块性抛压。</p>
+      <p><em>小微盘 ／ 量化重仓</em> —— 因子参数、算法逻辑、风控阈值被纳入「未公开信息」，量化降频降杠杆会先打流动性最薄的地方。北证 50 的 −5.73% 只是开始。</p>
+      <p><em>AI 短剧 ／ 传媒</em> —— 微短剧强监管落地。</p>
+    </div>
+    <div class="dir">
+      <div class="t">相对受益方向（有逻辑，但只做低位）</div>
+      <p><em>黄金 ／ 白银</em> —— 现货金 +1.64% 报 3,794.89，逻辑最干净：避险 + 加息预期见顶 + 周末加密崩盘后的资金再配置。白银 −0.20% 未跟上，是这条线里唯一的位置风险。</p>
+      <p><em>银行 ／ 红利</em> —— 分红潮（中行 383 亿、交行 148 亿、招行 263 亿）+ 存款降息（净息差修复）+ 护盘需求，三件事同向。上周五中信银行、建行已涨超 3%，是有资金提前做的。</p>
+      <p><em>商业航天 ／ 军工</em> —— 航展今日珠海开幕（12/7—13）+ 火箭标准体系 1.0 版落地，「事件 + 政策」双催化。缺点是持续性一般、开幕当天常是情绪高点，别在最高点接。</p>
+      <p><em>国产算力「软的一侧」</em> —— 信创、整机、模型侧。中电信 285B 昇腾 MoE、字节表态国产卡跑通预训练，逻辑真实。但要先过摩尔线程解禁这一关，看「软」不看「硬」。</p>
+      <p><em>智能驾驶</em> —— 特斯拉 FSD 在中国大陆正式推送、首批 10 款车型，域控／激光雷达／智驾 Tier1 有事件催化。</p>
+      <p><em>油气（事件性）</em> —— 霍尔木兹 F-16 事件，盘中可能有风险溢价修复，但油价本身周五是跌的，只做事件不做趋势。</p>
+    </div>
+  </div>
+
+  <h3>三个盘中可验证的观察信号</h3>
+  <ol class="sig">
+    <li><b>① 摩尔线程-U 解禁后 30 分钟，能不能站上开盘价。</b>这是今天第一顺位。506.72 亿元、39.55% 股本，低开是必然；<b>判断标准：09:30—10:00 内价格回升至开盘价上方并站稳，且其成交额占全市场比重不超过 6%。</b>收不住开盘价 → 整个国产 GPU 链条今天都要跟着走弱，连那些本来有政策利好的国产算力票也会被拖。</li>
+    <li><b>② 上证 3,600 的「守」与「破」，区别不在点位在量。</b>09:30—10:00 成交 ≥6,000 亿元（对应全天约 2 万亿节奏）且上证站在 3,600 上方 → 缩量补跌完成，走情景一；若 <b>30 分钟成交低于 4,500 亿元</b>（对应全天不足 1.6 万亿）且上证阴跌，是无量失血，等下午再说；若 <b>放量破 3,600</b>（30 分钟 >7,000 亿且指数跌破 3,600）→ 创业板二次杀，看 3,580。</li>
+    <li><b>③ 银行 + 黄金能不能接力。</b>中信银行上周五收 9.57（+3.68%）、建设银行 12.49（+3.14%），<b>今天不破上周五收盘价</b>，且现货金守住 <b>3,780 美元</b> → 防御线成立，指数下探有承接；反之若银行翻绿、金价回落至 3,750 下方 → 连防御都守不住，直接看 3,580，且当天不要抢任何反弹。</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">07</span>关键点位</h2>
+  <div class="tw">
+    <table>
+      <tr><th>指数</th><th>昨收</th><th>上方阻力（由近及远）</th><th>下方支撑（由近及远）</th></tr>
+      <tr><td>上证指数</td><td>3,618.69</td><td>3,649 / 3,664.02（周四收，缺口上沿）/ 3,685.62（周五开盘＝最高，缺口完全回补位）</td><td>3,607.62（周五低）/ 3,600（整数关）/ 3,580</td></tr>
+      <tr><td>深证成指</td><td>10,701.06</td><td>10,900 / 11,035.20 / 11,090.49（周五开盘）</td><td>10,701.06（周五低＝收盘）/ 10,500</td></tr>
+      <tr><td>创业板指</td><td>2,354.09</td><td>2,420 / 2,464.51 / 2,483.87（周五开盘）</td><td>2,354.09（周五低＝收盘）/ 2,300</td></tr>
+      <tr><td>科创 50</td><td>1,361.08</td><td>1,383.20 / 1,408.16（周五开盘）/ 1,416.28</td><td>1,356.61（周五低）/ 1,340</td></tr>
+      <tr><td>北证 50</td><td>829.12</td><td>879.50 / 888.93（周五高）</td><td>829.12（周五低＝收盘）/ 810</td></tr>
+    </table>
+  </div>
+  <div class="note"><b>上证的形态要看清：周五高开 21.6 点（周四收 3,664.02 → 周五开 3,685.62）、开盘即最高，随后全天阴跌收 3,618.69 —— 在 3,664.02—3,685.62 之间留下一个未回补的向上缺口。</b>所以 3,664—3,686 这道缺口区今天就是压力带：能收回 3,649 上方说明缺口下沿有资金认，真正修复要回到 3,664 之上。<b>深成、创业板、北证 50 则是「昨收＝昨日最低」</b>，今天任何反弹都得先跨过这个位置才谈得上转折。</div>
+</section>
+
+<section>
+  <h2><span class="n">08</span>今日事件日历</h2>
+  <ul class="ev">
+    <li><span class="tm">09:30</span><b>A 股开盘。</b>今日无新股申购、无新股上市（本周仅创业板优邦科技 12/10 申购）。</li>
+    <li><span class="tm">10:00</span><b>美股「23 小时交易」首日启动。</b>纳斯达克等五家交易所新增北京时间 10:00—17:00 的全球交易时段，与 A 股交易时段重合 3.5 小时 —— 隔夜信息缓冲作用弱化，盘中联动性会明显增强。<b>这是交易制度的长期变化，不是一天的事。</b></li>
+    <li><span class="tm">今日</span><b>恒生指数系列季度检讨生效。</b>恒生科技指数 30 只→50 只，新纳入中际旭创、立讯精密、胜宏科技、宁德时代、澜起科技、壁仞科技、优必选等 20 只。</li>
+    <li><span class="tm">今日</span><b>第十六届中国航展珠海开幕（12/7—13）。</b>近 50 国参展，红旗-19 首秀、055 型「珠海舰」、四川舰、C919 首次以在役运营身份亮相。</li>
+    <li><span class="tm">今日</span><b>解禁高峰：12 家公司合计 596.39 亿元。</b>摩尔线程-U 506.72 亿元（1.86 亿股、39.55%）、天玛智控（解禁比例 56.54%）、西山科技（52.22%）、艾森股份。</li>
+    <li><span class="tm">今日</span><b>央行到期：</b>2,230 亿元隔夜逆回购 + 5,000 亿元 3 个月买断式逆回购。观察续作规模，是流动性边际的直接读数。</li>
+    <li><span class="tm">今日</span><b>外汇局发布 11 月末外汇储备</b>与官方储备资产数据。</li>
+    <li><span class="tm">今日</span><b>2026 北京半导体设备、核心部件和材料国产化大会（12/7—9）</b>；2026 高工钠电年会（12/7—8）。</li>
+    <li><span class="tm">今日</span><b>欧元区第三季度 GDP</b> 公布。</li>
+    <li><span class="tm">12/8—9</span><b>美联储 FOMC 议息会议</b>，12/9 公布决议 + 主席沃什召开新闻发布会（北京时间 12/10 凌晨）。市场仍押 25bp 加息至 4.00%—4.25%。</li>
+    <li><span class="tm">12/10</span><b>黄仁勋出席美国众议院情报委员会闭门听证会。</b>英伟达 10-Q 延期与此事是本周 AI 链最大的不确定性来源。</li>
+    <li><span class="tm">12/10</span>百奥赛图 129.52 亿元、电投产融 48.49 亿元解禁；台积电公布 11 月销售额；中国银行、交通银行分红股权登记日。</li>
+    <li><span class="tm">本周</span><b>中国 11 月 CPI / PPI / M2 / 社融</b>待公布（具体日期未获取到官方安排）。（另：中央经济工作会议大概率本周召开，属机构推算，非官方日程）</li>
+  </ul>
+</section>
+
+<footer>
+  <b>数据来源：</b>金十数据（隔日全球股市走势回顾 2026-12-07）、华尔街见闻早餐（2026-12-05）、东方财富网行情中心（zs000300 / 上证 / 深证 / 创业板 / 科创 50 / 北证 50）、同花顺 iFinD 指数 basic_info、Yahoo Finance（^SOX、^VIX）、东方财富财经早餐与 Choice 财经早班车（2026-12-07）、中国证券网、中国基金报、每日经济新闻（日韩开盘）、证券时报、上海证券报、央广财经、21 世纪经济报道、四大证券报头版摘要（12/7）、东方财富财富号盘前稿。
+  <br><b>说明：</b>美股、欧股、商品、汇率均为 12 月 4 日（周五）收盘／结算数据，因 12 月 5—6 日为周末休市。今早亚太为 12 月 7 日开盘及发稿时最新值。涨停／跌停家数存在不同统计口径（含／不含 ST 与北交所），本简报取「涨停 56 / 跌停 62、曾涨停 84、炸板 28」口径。文中点位、方向、情景概率均为逻辑推演，不构成任何买卖建议。
+  <br><br><b>以上为信息梳理，不构成投资建议。市场有风险，决策请自行判断。</b>
+</footer>
+
+</div>
+</body>
+</html>
