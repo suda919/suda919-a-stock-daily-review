@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股盘前简报 · 2026-12-29</title>
+<style>
+  :root{
+    --up:#E24B4A;
+    --down:#1A8F4A;
+    --ink:#1c1f23;
+    --muted:#5f6670;
+    --line:#e5e7eb;
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --accent:#2f3a4a;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.66;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:22px 16px 46px;}
+  header{padding:4px 2px 14px;}
+  .kicker{font-size:14px;color:var(--muted);letter-spacing:.06em;margin:0 0 4px;}
+  h1{font-size:27px;line-height:1.3;margin:0 0 6px;letter-spacing:.01em;}
+  .meta{font-size:14px;color:var(--muted);margin:0;}
+  h2{
+    font-size:19px;margin:30px 0 12px;display:flex;align-items:center;gap:9px;
+    padding-bottom:8px;border-bottom:2px solid var(--line);
+  }
+  h2 .no{
+    font-size:14px;font-weight:700;color:#fff;background:var(--accent);
+    border-radius:5px;padding:1px 7px;letter-spacing:.03em;
+  }
+  h3{font-size:15.5px;margin:0 0 10px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin-bottom:14px;
+  }
+  .verdict{
+    border:1px solid #d7dce3;border-left:6px solid var(--accent);
+    background:#fff;border-radius:12px;padding:20px 22px;margin-bottom:14px;
+  }
+  .verdict .tag{
+    display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--accent);
+    border-radius:999px;padding:3px 12px;margin-bottom:10px;
+  }
+  .verdict .call{font-size:22px;font-weight:800;line-height:1.35;margin:0 0 8px;}
+  .verdict p{margin:0;font-size:15px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:14px;}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;}
+  .mini h3{font-size:15px;margin:0 0 6px;color:var(--accent);}
+  .mini p{margin:0;font-size:14.5px;color:#2b3036;}
+  .mini ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;}
+  .mini li{margin:5px 0;}
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;}
+  caption{caption-side:top;text-align:left;font-size:14px;color:var(--muted);padding:4px 0 8px;}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+  th{color:var(--muted);font-weight:600;font-size:14px;background:#fafbfc;}
+  tr:last-child td{border-bottom:none;}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .up{color:var(--up);}
+  .down{color:var(--down);}
+  .tiny{font-size:14px;color:var(--muted);}
+  .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px;}
+  .news{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .news h3{
+    margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);
+  }
+  .news h3 .mark{
+    display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;
+    background:#eef1f4;color:var(--accent);font-size:15px;font-weight:800;
+  }
+  .news ol{margin:0;padding-left:20px;font-size:14.5px;}
+  .news li{margin:8px 0;}
+  .news b{font-weight:700;}
+  .signals{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:14px;}
+  .sig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 17px;}
+  .sig .head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:7px;}
+  .sig .head .n{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;}
+  .sig p{margin:0 0 6px;font-size:14.5px;}
+  .sig p:last-child{margin-bottom:0;}
+  .scenario ul{margin:0;padding-left:18px;font-size:14.5px;}
+  .scenario li{margin:7px 0;}
+  .cal td:first-child{width:92px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;}
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);}
+  footer p{margin:6px 0;}
+  .warn{background:#fff;border:1px dashed #cfd5dc;border-radius:10px;padding:12px 15px;font-size:14px;color:#4a515b;margin-top:14px;}
+  @media (max-width:760px){
+    body{font-size:15px;}
+    .wrap{padding:14px 10px 36px;}
+    h1{font-size:21px;}
+    .verdict{padding:16px 15px;}
+    .verdict .call{font-size:19px;}
+    .grid-2,.grid-3,.news-grid,.signals{grid-template-columns:1fr;}
+    .card{padding:14px 13px;}
+    .mini,.news,.sig{padding:13px 14px;}
+    table{font-size:14px;}
+    th,td{padding:8px 6px;}
+    .cal td:first-child{width:74px;}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt;color:#000;}
+    .wrap{max-width:none;padding:0;}
+    .card,.mini,.news,.sig,.verdict{break-inside:avoid;box-shadow:none;}
+    h2{break-after:avoid;}
+    .table-wrap{overflow:visible;}
+    table{font-size:10pt;}
+    .news-grid{grid-template-columns:1fr 1fr;}
+    a{color:#000;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">A股盘前简报 · 2026年第53周 · 周二</p>
+    <h1>2026年12月29日（周二）盘前简报</h1>
+    <p class="meta">数据截至 08:15（北京时间）｜ 隔夜锚：12月28日美股收盘（圣诞假期后首个完整交易日）｜ 距 2026 年收官剩 3 个交易日</p>
+  </header>
+
+  <!-- 1. 一句话结论 -->
+  <section class="verdict">
+    <span class="tag">一句话结论</span>
+    <p class="call">偏强震荡、小幅高开 0.3%–0.5%（上证 3564–3572），但 1.13 万亿地量决定反弹高度有限</p>
+    <p>
+      主要矛盾：<b>外围给的是“设备强、存储弱”的分裂修复</b>（费半 <span class="up">+0.84%</span>、阿斯麦 <span class="up">+4.28%</span>、泛林 <span class="up">+3%</span>，但 SK 海力士 <span class="down">-2.37%</span>、美光 <span class="down">-1.81%</span>）
+      叠加<b>三张政策牌</b>（全国财政工作会议、2027 关税方案 936 项降税、人工智能法草案初审），对撞
+      <b>昨日 1.1346 万亿的年内新低地量</b>（缩 918.86 亿，跌停 61 家多于涨停 54 家，连板高度只剩 3 板）与<b>芯片法案 1 月 2 日自动成法</b>。
+      外因转暖只够换一个高开，能不能站住看量 —— 今天仍是“存量腾挪日”，不是“趋势反转日”。
+    </p>
+  </section>
+
+  <div class="grid-3">
+    <div class="mini">
+      <h3>主矛盾</h3>
+      <p>费半设备股独强 + 台积电 2027 涨价 + 财政/关税/AI 立法三张政策牌<br>VS<br>1.13 万亿年内新低地量 + 跌停 61&gt;涨停 54 + 芯片法案 1/2 成法</p>
+    </div>
+    <div class="mini">
+      <h3>相对受益方向</h3>
+      <p>半导体设备 / 材料（隔夜设备股映射）<br>光纤光缆、通信设备（前 11 月光纤制造利润 +6.6 倍）<br>国产算力（MDC 2026 今日开幕）<br>玻璃玻纤 / 电子布（涨价落地）<br>航运港口、内需消费（财政会议提振消费）</p>
+    </div>
+    <div class="mini">
+      <h3>承压方向</h3>
+      <p>存储链（海力士 −2.37%、NAND 寒冬预警）<br>贵金属（金失守 3600）<br>消费电子（存储涨价向终端传导）<br>高位连板与澄清股（秦川机床、榕基软件）<br>面值退市风险股</p>
+    </div>
+  </div>
+
+  <!-- 2. 隔夜外围 -->
+  <h2><span class="no">01</span>隔夜外围（12/28 美股收盘）</h2>
+  <div class="card">
+    <p class="tiny" style="margin:0 0 10px;">12/28 为圣诞假期后首个完整交易日。三大指数小幅收跌，11 大板块 7 跌 4 涨（通信服务 <span class="down">-0.96%</span>、非必需消费 <span class="down">-0.41%</span> 领跌；能源 <span class="up">+0.50%</span>、材料 <span class="up">+0.24%</span> 领涨）。压制来自两件事：特朗普表态不否决对华 AI 芯片出口管制法案（1/2 自动成法）、美军空袭古巴。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌幅</th><th class="num">涨跌额</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>道琼斯工业</td><td class="num">50,481.92</td><td class="num down">-0.11%</td><td class="num down">-57.23</td><td>终结两连涨</td></tr>
+          <tr><td>标普 500</td><td class="num">7,418.97</td><td class="num down">-0.16%</td><td class="num down">-11.96</td><td>盘中最大 <span class="down">-0.7%</span> 后收窄</td></tr>
+          <tr><td>纳斯达克综合</td><td class="num">25,090.63</td><td class="num down">-0.38%</td><td class="num down">-96.52</td><td>险守 25,000；纳指 100 <span class="down">-0.30%</span></td></tr>
+          <tr><td>费城半导体指数（SOX）</td><td class="num">9,825.07</td><td class="num up">+0.84%</td><td class="num up">+81.82</td><td>21 涨 9 跌；低开高走，设备股撑盘</td></tr>
+          <tr><td>VIX 恐慌指数</td><td class="num">15.55</td><td class="num up">+4.93%</td><td class="num up">+0.73</td><td>Cboe 口径，前收 14.82；另口径 15.69 / 15.43</td></tr>
+          <tr><td>纳斯达克中国金龙指数</td><td class="num">5,447.39</td><td class="num down">-2.77%</td><td class="num">—</td><td>哔哩哔哩 <span class="down">-8%+</span>、金山云 <span class="down">-6%+</span>、小鹏/爱奇艺 <span class="down">-5%+</span>、百度 <span class="down">-3.96%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:18px;">关键个股（12/28 收盘）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>标的</th><th class="num">收盘</th><th class="num">涨跌幅</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>英伟达 NVDA</td><td class="num">141.85</td><td class="num up">+0.01%</td><td>盘初 <span class="down">-2%</span> 后尾盘拉回持平，成交额居首</td></tr>
+          <tr><td>特斯拉 TSLA</td><td class="num">385.83</td><td class="num down">-1.95%</td><td>七巨头跌幅最大</td></tr>
+          <tr><td>苹果 AAPL</td><td class="num">343.76</td><td class="num down">-0.55%</td><td>—</td></tr>
+          <tr><td>谷歌 GOOGL</td><td class="num">290.16</td><td class="num down">-0.94%</td><td>C 类 285.76（<span class="down">-1.19%</span>）</td></tr>
+          <tr><td>Meta</td><td class="num">729.11</td><td class="num down">-1.06%</td><td>—</td></tr>
+          <tr><td>台积电 TSM</td><td class="num">348.03</td><td class="num down">-0.02%</td><td>台媒：2027 先进制程涨价 5%–10% 已定案</td></tr>
+          <tr><td>AMD</td><td class="num">484.13</td><td class="num up">+0.63%</td><td>—</td></tr>
+          <tr><td>美光 MU</td><td class="num">746.26</td><td class="num down">-1.81%</td><td>存储链跌幅居前</td></tr>
+          <tr><td>SK 海力士（ADR）</td><td class="num">121.48</td><td class="num down">-2.37%</td><td>昨日本土股已 <span class="down">-3.74%</span></td></tr>
+          <tr><td>博通 AVGO</td><td class="num">404.12</td><td class="num up">+1.44%</td><td>—</td></tr>
+          <tr><td>ARM</td><td class="num">187.12</td><td class="num up">+1.26%</td><td>—</td></tr>
+          <tr><td>英特尔 INTC</td><td class="num">58.44</td><td class="num up">+2.40%</td><td>—</td></tr>
+          <tr><td>高通 QCOM</td><td class="num">164.41</td><td class="num down">-0.27%</td><td>—</td></tr>
+          <tr><td>阿斯麦 ASML</td><td class="num">—</td><td class="num up">+4.28%</td><td>半导体设备股领涨，收盘价未获取</td></tr>
+          <tr><td>微软 / 亚马逊</td><td class="num">—</td><td class="num down">-0.62% / -0.06%</td><td>七巨头指数 <span class="down">-0.66%</span></td></tr>
+          <tr><td>SpaceX（非上市）</td><td class="num">—</td><td class="num">未获取</td><td>本轮检索无有效报价</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin:10px 0 0;">结构提示：<b>设备强、存储弱</b>是隔夜唯一清晰的线索 —— 阿斯麦 <span class="up">+4.28%</span>、泛林 <span class="up">+3%</span>、科磊 / 科休 / 应用材料 <span class="up">+2%</span>；而西部数据 <span class="down">-0.36%</span>、闪迪 <span class="up">+0.27%</span>、希捷 <span class="up">+0.91%</span> 分化，美光 <span class="down">-1.81%</span>、海力士 <span class="down">-2.37%</span> 走弱（法巴此前预警“NAND 或迎寒冬”）。</p>
+
+    <h3 style="margin-top:18px;">欧洲股市（12/28）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌幅</th><th class="num">涨跌点</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>英国富时 100</td><td class="num">—</td><td class="num">休市</td><td class="num">—</td><td>节礼日补休；最近收盘 12/24 为 10,946.32（<span class="up">+0.36%</span>）</td></tr>
+          <tr><td>法国 CAC40</td><td class="num">8,401.16</td><td class="num up">+0.23%</td><td class="num up">+18.96</td><td>—</td></tr>
+          <tr><td>德国 DAX</td><td class="num">26,454.58</td><td class="num up">+0.57%</td><td class="num up">+148.96</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. 商品汇率利率 -->
+  <h2><span class="no">02</span>商品 · 汇率 · 利率</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>品种</th><th class="num">最新</th><th class="num">变动</th><th>时点 / 说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>COMEX 黄金（2 月）</td><td class="num">3,607.00 美元/盎司</td><td class="num down">-1.09%</td><td>12/28 收盘；当月连续 3,607.6（<span class="down">-1.07%</span>）；现货金 3,595.24（<span class="down">-1.40%</span>），盘中低 3,581.53；今早 07:35 现货回 3,602.10（<span class="up">+0.22%</span>）</td></tr>
+          <tr><td>COMEX 白银（3 月）</td><td class="num">42.10 美元/盎司</td><td class="num down">-1.53%</td><td>当月连续 42.06（<span class="down">-1.62%</span>）；现货银 41.90（<span class="down">-2.01%</span>）；今早 42.045（<span class="up">+0.35%</span>）</td></tr>
+          <tr><td>WTI 原油（2 月）</td><td class="num">79.89 美元/桶</td><td class="num down">-1.29%</td><td>三连跌；今早 08:12 报 80.06 附近，重回 80 上方</td></tr>
+          <tr><td>布伦特原油（2 月）</td><td class="num">90.15 美元/桶</td><td class="num down">-0.72%</td><td>另口径主力 88.04 <span class="down">-0.2%</span>（不同合约）；今早 90.25</td></tr>
+          <tr><td>美元指数</td><td class="num">106.399</td><td class="num up">+0.32%</td><td>ICE 尾盘 106.417（<span class="up">+0.33%</span>），逼近 21 个月高位；美元/日元 162.63，盘中 162.91 创 5 个月新低</td></tr>
+          <tr><td>10 年期美债收益率</td><td class="num">5.0337%</td><td class="num up">+0.61bp</td><td>全天区间 4.9932%–5.0479%；2 年期 4.8535% 持平，30 年期 5.4362%（<span class="up">+0.32bp</span>）；另口径 5.026%（<span class="down">-0.61bp</span>）</td></tr>
+          <tr><td>离岸人民币 CNH</td><td class="num">6.6824</td><td class="num up">涨 25 点</td><td>12/28 纽约尾盘（人民币升值）；另口径 6.68225（<span class="up">涨 21.5 点</span>）</td></tr>
+          <tr><td>在岸人民币 CNY</td><td class="num">6.68425</td><td class="num down">跌 2.5 点</td><td>16:30 收盘，夜盘 6.68200；中间价 6.7017（<span class="down">贬 13 点</span>）</td></tr>
+          <tr><td>富时中国 A50 期货</td><td class="num">12,696</td><td class="num up">+0.48%</td><td>12/29 05:16 夜盘收盘（前收 12,635），为今晨最贴近 A 股的定价锚</td></tr>
+          <tr><td>LME 铜</td><td class="num">—</td><td class="num">休市</td><td>12/28 LME 休市；COMEX 12 月期铜 5.395 美元/磅（<span class="down">-1.10%</span>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin:10px 0 0;">口径提示：① 商品、美债存在多家机构口径差异（黄金 3,607.0 / 3,603.1、10Y 5.0337% / 5.026%），已并列；② 美元走强 + 加息预期升温是金价失守 3600 的主因，古巴地缘只提供脉冲避险、未改变方向；③ 若 6.68 一线守住而美元继续上台阶，外资端压力会先体现在权重而非题材。</p>
+  </div>
+
+  <!-- 4. 今早亚太 -->
+  <h2><span class="no">03</span>今早亚太（12/29 开盘）</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>市场 / 品种</th><th class="num">开盘</th><th class="num">最新</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>日经 225</td><td class="num">60,295.21（<span class="up">+0.58%</span>）</td><td class="num"><span class="up">+0.64%</span></td><td>前收 59,947.27（12/28 <span class="down">-0.49%</span>，铠侠 <span class="down">-3.24%</span>、软银 <span class="down">-2.34%</span>）；最新点位未获取</td></tr>
+          <tr><td>韩国 KOSPI</td><td class="num">5,181.18（<span class="up">+0.80%</span>）</td><td class="num"><span class="up">+0.88%</span></td><td>前收 5,139.09（12/28 <span class="down">-2.05%</span>，SK 海力士 <span class="down">-3.74%</span>、三星 <span class="down">-2.72%</span>）；最新点位未获取</td></tr>
+          <tr><td>美股股指期货</td><td class="num">—</td><td class="num">纳指 <span class="up">+0.15%</span>（28,227.68）/ 标普 <span class="up">+0.07%</span> / 道指 <span class="up">+0.04%</span></td><td>07:30 前后；方向与费半一致，幅度很小</td></tr>
+          <tr><td>现货黄金 / 白银</td><td class="num">—</td><td class="num">3,602.10（<span class="up">+0.22%</span>）/ 42.045（<span class="up">+0.35%</span>）</td><td>08:12 前后，收复隔夜跌幅约三成</td></tr>
+          <tr><td>WTI 原油（亚洲盘）</td><td class="num">—</td><td class="num">80.06（<span class="down">-0.06%</span>）</td><td>08:12；隔夜结算 79.89</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin:10px 0 0;">判读：<b>亚太集体高开，且高开幅度大于 A50</b> —— KOSPI <span class="up">+0.80%</span>、日经 <span class="up">+0.58%</span>，A50 夜盘只给 <span class="up">+0.48%</span>（折让约 1.7:1，是近期最接近的一次）。按 A50 反推，上证隐含高开 0.3%–0.5%（3,564–3,572）。注意韩股昨日刚被砸过（<span class="down">-2.05%</span>），今天的 +0.8% 是超跌反抽 + 费半映射的合成，不能当趋势信号读。</p>
+  </div>
+
+  <!-- 5. 昨夜国内消息面 -->
+  <h2><span class="no">04</span>昨夜至今晨国内消息面</h2>
+  <div class="news-grid">
+    <div class="news">
+      <h3><span class="mark">＋</span>利好 / 催化</h3>
+      <ol>
+        <li><b>全国财政工作会议（12/27–28）：</b>2026 年继续实施<b>更加积极的财政政策</b>并提高精准度，扩大财政支出盘子、优化政府债券工具组合、提高转移支付效能；六项重点任务首条即“坚持内需主导、大力提振消费、扩大有效投资”。化债方面 6 万亿置换债券额度已基本发行完毕，平均利率降超 2.5 个百分点。</li>
+        <li><b>2027 年关税调整方案（12/28 发布）：</b>自 2027/1/1 起对 <b>936 项商品</b>实施低于最惠国税率的进口暂定税率 —— 降低燃料电池关键零部件、天青石 / 含铌铁合金、特昔维匹肽、人工晶状体、饲料用虾粉等关税；取消高速针刺机、液晶玻璃基板等暂定税率。</li>
+        <li><b>立法三件套同日过堂：</b>《人工智能法（草案）》初次提请审议（6 章 81 条，分级分类监管 + 全生命周期风险防治，同时预留行业应用空间）；金融法草案三审（差异化投资者保护、禁止误导欺诈营销）；价格法修正草案初审（<b>坚决整治低价无序竞争</b>）；银行业监督管理法三审（数字化监管）。</li>
+        <li><b>流动性安排：</b>央行 12/29 开展 <b>2,000 亿元 7 天期逆回购</b>；12/28 已做 560 亿隔夜逆回购、单日净投放 380 亿，资金面平稳跨年。另六家期货交易所自 12/29 起<b>标准仓单与国债作为保证金手续费归零</b>，国债保证金折扣比率调至 90%（降低套保与做市成本，利好券商与期货系）。</li>
+        <li><b>台积电涨价定案（台媒经济日报 12/28）：</b>2027 年先进制程涨幅 5%–10%，2nm 家族及 A16 产能供不应求、<b>订单排队至 2028 年以后</b>，英伟达、Meta 争抢产能。直接对 A 股半导体设备 / 材料 / 先进封装形成估值支撑。</li>
+        <li><b>公告面（12/28 晚间，回购增持刷屏）：</b>天赐材料与宁德时代签 2027–2029 年<b>电解液 225 万吨</b>采购协议；中国电建联合中标成都轨交 12 号线 <b>76.61 亿元</b>；南山铝业 3–6 亿元回购并全部注销；行云科技 2–3 亿元回购；华侨城 A 控股股东拟增持 1–2 亿元；重庆钢铁获中国宝武旗下华宝投资首笔增持并计划再增 1%–2%；福莱特 31.25 亿元投阿曼 125 万吨光伏玻璃；时代电气中车电驱引入小米智造 3 亿元增资；南方电网计量设备招标炬华科技 / 海兴电力 / 友讯达预中标 4.05 / 3.20 / 2.99 亿元。</li>
+        <li><b>国产算力催化今日落地：</b>摩尔线程 MDC 2026（12/29–30，北京）拟发布 MTT S6000 旗舰 GPU、MTT T1000 数据中心推理 GPU（可组超节点）、S180、X500。公司同时提示<b>尚未形成销售收入</b>，属主题催化而非业绩催化。</li>
+        <li><b>增量资金仍在宽基：</b>上周（12/21–25）ETF 净流入 848.61 亿元，其中股票型 797.79 亿、宽基型 789.74 亿；华泰柏瑞沪深 300ETF 净流入 188.07 亿居首。12/28 中证 500ETF 嘉实单日成交超 60 亿元、放量 22 倍创历史新高。近 3 个月股票型 ETF 净流入已超万亿。</li>
+      </ol>
+    </div>
+    <div class="news">
+      <h3><span class="mark">－</span>利空 / 需警惕</h3>
+      <ol>
+        <li><b>芯片法案进入倒计时：</b>特朗普明确“不签署也不否决”，让《2026 出口管制现代化法案》于 <b>1 月 2 日自动成法</b>；外交部回应“严重背离两国元首共识，一旦落地必将坚决反制”。这是本周最大的未落地风险，也是昨日常山北明、荣联科技等算力链连续杀跌的背景。</li>
+        <li><b>地缘与强美元同向压制：</b>美军空袭古巴海军造船厂，古巴宣布与美国断交，联合国安理会应中俄要求 29 日召开紧急会议。美元指数 <span class="up">+0.32%</span> 至 106.40 逼近 21 个月高位，美元/日元 162.91 创 5 个月新低，COMEX 金 <span class="down">-1.09%</span> 失守 3600（现货盘中低 3,581.53）。贵金属昨日已 <span class="down">-3.14%</span> 领跌。</li>
+        <li><b>地量是核心病灶：</b>昨日沪深两市成交 <b>11,346.11 亿元</b>，缩量 918.86 亿（<span class="down">-7.49%</span>），刷新年内单日新低、近一年半最低；主力资金净流出约 138 亿元，两融余额环比继续回落。地量之下任何“修复”都只能算反抽。</li>
+        <li><b>情绪仍然偏空：</b>2030 家涨 / 3355 家跌（超 3300 股下跌）；涨停 54 / 跌停 61（含 ST 口径，主板口径 44 / 46），<b>跌停多于涨停</b>；涨超 9% 69 家 vs 跌超 9% 70 家。最高连板降至 3 板（天融信 9 天 5 板），晋级率仅 14.28%，广东鸿图 4 连板后断板触及跌停。</li>
+        <li><b>存储链隔夜再挨打：</b>SK 海力士 ADR <span class="down">-2.37%</span>、美光 <span class="down">-1.81%</span>、西部数据 <span class="down">-0.36%</span>，叠加法巴“NAND 或迎寒冬”预警。高盛测算 2026 年全球存储芯片价格涨约 300%，成本正传导至终端 —— 对应 2027 年底电脑涨 10%、手机涨 5%（消费电子利润端承压）。</li>
+        <li><b>面值退市风险扩散：</b>中公教育 0.92 元首次收盘低于 1 元；ST 华谊 0.97 元；*ST 亿晶 0.29 元、连续 14 日低于 1 元且总市值 3.43 亿连续 4 日低于 5 亿，面临面值 + 市值双退市风险。低价股回补只属情绪博弈，不构成机会。</li>
+        <li><b>高位股集体澄清：</b>秦川机床（3 天 2 板）公告“暂未直接生产销售人形机器人关节产品”；榕基软件（2 连板）称网安业务占前三季度营收不超 1%；天融信此前已澄清尚未形成后量子密码收入。最高标的天花板就在澄清公告里。</li>
+        <li><b>加息预期未松动：</b>CME 显示 2027 年 1 月再加息 25bp 概率 82.7%；10Y 美债 5.03% 高位盘旋；今日 4,000 亿 14 天逆回购到期，仅投放 2,000 亿，<b>净回笼 2,000 亿</b>。</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 6. 昨日 A 股 -->
+  <h2><span class="no">05</span>昨日 A 股（12/28，周一）</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌幅</th><th class="num">开盘</th><th class="num">最高</th><th class="num">最低</th><th class="num">振幅</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>上证指数</td><td class="num">3,553.67</td><td class="num down">-0.11%</td><td class="num">3,548.47</td><td class="num">3,562.59</td><td class="num">3,545.27</td><td class="num">0.49%</td></tr>
+          <tr><td>深证成指</td><td class="num">10,274.88</td><td class="num down">-0.34%</td><td class="num">10,262.56</td><td class="num">10,343.61</td><td class="num">10,225.60</td><td class="num">1.14%</td></tr>
+          <tr><td>创业板指</td><td class="num">2,194.40</td><td class="num up">+0.23%</td><td class="num">2,177.17</td><td class="num">2,212.06</td><td class="num">2,169.23</td><td class="num">1.96%</td></tr>
+          <tr><td>科创 50</td><td class="num">1,212.07</td><td class="num down">-1.83%</td><td class="num">1,223.91</td><td class="num">1,237.43</td><td class="num">1,208.50</td><td class="num">2.34%</td></tr>
+          <tr><td>北证 50</td><td class="num">769.24</td><td class="num up">+0.09%</td><td class="num">768.75</td><td class="num">783.58</td><td class="num">766.88</td><td class="num">2.17%</td></tr>
+          <tr><td>沪深 300</td><td class="num">3,899.96</td><td class="num down">-0.07%</td><td class="num">3,891.61</td><td class="num">3,906.31</td><td class="num">3,886.80</td><td class="num">0.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin:9px 0 0;">另：上证 50 2,748.94（<span class="down">-0.10%</span>）、中证 1000 5,897.71（<span class="down">-0.55%</span>）、中证 500（<span class="down">-0.09%</span>）。振幅 =（最高−最低）/ 前收。三大指数均受 5 日均线压制、续创月内新低；创业板指盘中一度涨超 1% 后收窄，是主要指数里唯一收红的。</p>
+
+    <h3 style="margin-top:18px;">情绪读数</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指标</th><th class="num">数值</th><th>判读</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>上涨 / 下跌 / 平盘</td><td class="num">2,030 / 3,355 / 200</td><td>涨跌家数比 <b>0.61</b>；上涨占比 36%（上周五 13.2% → 36.3%，广度是昨日唯一修复项）</td></tr>
+          <tr><td>涨停 / 跌停</td><td class="num">54 / 61</td><td>涨停跌停比 <b>0.89</b>，<b>跌停仍多于涨停</b>（主板口径 44 / 46）</td></tr>
+          <tr><td>炸板 / 封板率</td><td class="num">16 家 / 73.33%</td><td>财联社口径（炸板率约 27%）；含 ST 全口径 曾涨停 94 / 封板 54 / 炸板 21，封板率 57.45%</td></tr>
+          <tr><td>两市成交额</td><td class="num">11,346.11 亿元</td><td>较上周五缩 918.86 亿（<span class="down">-7.49%</span>），<b>年内新低、近一年半地量</b>；沪深京约 1.14 万亿</td></tr>
+          <tr><td>主力资金</td><td class="num">净流出约 138 亿元</td><td>两融余额环比继续回落（数值未披露）</td></tr>
+          <tr><td>连板梯队</td><td class="num">最高 3 板</td><td>天融信 9 天 5 板、3 连板；浙江东方 / 榕基软件 / 安妮股份 / 华宏科技 / 梅雁吉祥 2 连板；晋级率 14.28%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:18px;">结构：涨价链与港口领涨，贵金属与消费电子砸盘</h3>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="mini">
+        <h3>领涨</h3>
+        <ul>
+          <li>玻璃玻纤 <span class="up">+2.89%</span>（16 只全线收涨；山东玻纤、宏和科技涨停，电子布 12 月涨价落地，7628 厚布 / 2116 薄布报价上调）</li>
+          <li>种植业 <span class="up">+1.91%</span>、航运港口 <span class="up">+1.79%</span>（北部湾港 <span class="up">+5.23%</span>、秦港股份 <span class="up">+3.35%</span>、中远海能 <span class="up">+3.25%</span>；平陆运河通航百日货运量破 500 万吨）</li>
+          <li>航空装备 <span class="up">+1.78%</span>、通信设备 <span class="up">+1.61%</span>（长进光子 20cm 涨停，通鼎互联 / 永鼎股份涨停；1–11 月光纤制造利润 <span class="up">+6.6 倍</span>、光缆 <span class="up">+1.7 倍</span>）、元件 <span class="up">+1.22%</span></li>
+          <li>涨停集中：工业机械 9 家、建筑 5 家、软件 5 家；招商港口、青岛港续创历史新高，浦发银行 / 沪农商行刷新阶段高点</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>领跌</h3>
+        <ul>
+          <li>贵金属 <span class="down">-3.14%</span>（11 只全线下跌）、酒店餐饮 <span class="down">-2.97%</span>、渔业 <span class="down">-2.95%</span>、教育 <span class="down">-2.72%</span>、饰品 <span class="down">-2.65%</span></li>
+          <li>消费电子 <span class="down">-2.18%</span>（立讯精密 <span class="down">-4.23%</span>、蓝思科技 <span class="down">-5.46%</span>、影石创新 <span class="down">-6.24%</span>、奋达科技跌停）、汽车零部件 <span class="down">-1.68%</span></li>
+          <li>GPU / 物理 AI 持续走低，是科创 50 <span class="down">-1.83%</span> 的主因；地产链 6 只跌停（深深房 A）</li>
+          <li>算力硬件仅局部修复，全市场仅中际旭创一只成交额破百亿；九阳股份 3 连跌停，百洋股份 / 襄阳轴承 2 连跌停</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin:12px 0 0;">同日港股：恒生指数 22,383.55（<span class="down">-1.38%</span>）、恒生科技 3,495.72（<span class="down">-3.48%</span>，失守 3,500）。港股科技跌幅显著大于 A 股科技，是今晨最需提防的传导源。</p>
+  </div>
+
+  <!-- 7. 今日推演与观察信号 -->
+  <h2><span class="no">06</span>今日推演与观察信号</h2>
+  <div class="card scenario">
+    <h3>情景推演</h3>
+    <ul>
+      <li><b>基准（概率最大）：</b>高开 0.3%–0.5%（上证 3,564–3,572），半导体设备 / 材料与光纤光缆先行，指数在 <b>3,530–3,580</b> 区间运行；若 10:30 前量能接不上，高开幅度回吐一半，收在 3,560 附近。全天成交 1.15–1.30 万亿。</li>
+      <li><b>转强条件：</b>09:30–10:00 成交 ≥4,000 亿 + 科创 50 收复 1,237.43 + 跌停 &lt;30 家 → 上证上摸 3,577.83–3,590，且需<b>全天 1.30 万亿以上</b>才算把地量打破。</li>
+      <li><b>转弱条件：</b>上证失守 3,545.27 且科创 50 放量跌破 1,208.50、跌停回升至 60 家以上 → 回到 3,530／3,510，创业板看 2,160。</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0;">策略取向：地量 + 跌停多于涨停的组合下，<b>不追高、只做低吸</b>。仓位结构建议“设备材料 + 光纤通信 + 内需消费”三条有硬数据/硬政策的线做底仓；存储链、贵金属、消费电子、澄清型高位股、面值退市风险股一律回避。今日 15.61 亿解禁规模极小，供给端不构成压力 —— <b>压力全在情绪和量能</b>。</p>
+  </div>
+
+  <div class="signals">
+    <div class="sig">
+      <div class="head"><span class="n">1</span>量能：09:30–10:00 ≥4,000 亿</div>
+      <p>昨日全天 1.1346 万亿，按 30% 折算前半小时约 3,400 亿。</p>
+      <p><b>≥4,000 亿</b>（较昨同期放量 15% 以上）= 有资金愿接高开；<b>&lt;3,200 亿</b> = 地量延续，高开必回落。</p>
+      <p>全天 <b>≥1.30 万亿</b> 才算打破地量（较昨日放量约 1,650 亿）。</p>
+    </div>
+    <div class="sig">
+      <div class="head"><span class="n">2</span>科创 50：守 1,208.50，10:30 前收复 1,237.43</div>
+      <p>昨日科创 50 <span class="down">-1.83%</span> 的拖累来自 GPU / 物理 AI，<b>不是设备</b> —— 今日设备股能否接棒是方向判据。</p>
+      <p>10:00 前站上 1,219–1,223.91（昨开）且 10:30 前收复 <b>1,237.43</b>（昨高），同时科创 50 强于上证 50 → 设备主线成立。</p>
+      <p>反向：放量跌破 <b>1,208.50</b> → 看 1,200 / 1,180，创业板跟跌至 2,160。</p>
+    </div>
+    <div class="sig">
+      <div class="head"><span class="n">3</span>情绪宽度：跌停 &lt;30 家 + 天融信 4 板</div>
+      <p>昨日跌停 61 家 &gt; 涨停 54 家，是最该修正的读数。</p>
+      <p>10:30 前 <b>跌停 &lt;30 家</b> 且 <b>涨停 ≥55 家</b> = 缩圈止住；跌停仍 &gt;50 家 = 退潮未完。</p>
+      <p>最高标天融信（3 板 / 9 天 5 板）能否晋级 4 板 + 秦川机床不跌停 → 短线生态修复；两只同时熄火即确认“澄清杀”。</p>
+    </div>
+  </div>
+
+  <!-- 8. 关键点位 -->
+  <h2><span class="no">07</span>关键点位</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指数</th><th class="num">12/28 收盘</th><th>上方阻力</th><th>下方支撑</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>上证指数</td><td class="num">3,553.67</td><td>3,562.59（昨高）→ 3,577.83（12/25 开）→ 3,590</td><td>3,545.27（昨低）→ 3,530 → 3,510</td></tr>
+          <tr><td>创业板指</td><td class="num">2,194.40</td><td>2,212.06（昨高）→ 2,226.02（12/25 开）→ 2,250</td><td>2,169.23（昨低）→ 2,150 → 2,130</td></tr>
+          <tr><td>科创 50</td><td class="num">1,212.07</td><td>1,223.91（昨开）→ 1,237.43（昨高）→ 1,250</td><td>1,208.50（昨低）→ 1,200 → 1,180</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin:10px 0 0;">参考：沪深 300 3,899.96（阻力 3,906.31 / 3,945.18；支撑 3,886.80 / 3,860）；上证 50 2,748.94（昨日振幅极小，未见明确高点）。点位来自交易所 / iFinD / 行情接口口径，仅作观察锚，不作为交易指令。</p>
+  </div>
+
+  <!-- 9. 今日事件日历 -->
+  <h2><span class="no">08</span>今日事件日历</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="cal">
+        <thead>
+          <tr><th>时间</th><th>事件</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>全天（12/28–31）</td><td><b>十四届全国人大常委会第二十六次会议</b>：金融法草案三审、银行业监督管理法三审、价格法修正草案初审、<b>人工智能法草案初次审议</b>（6 章 81 条，分级分类监管）。本周制度面最大变量。</td></tr>
+          <tr><td>全天</td><td><b>新股申购 1 只：</b>九目化学 920313（北交所，OLED 前端材料，发行 4,687.5 万股，<b>7.34 元/股</b>）；<b>今日无 A 股新股上市</b>。港股同日上市：昆仑新材（9.03 港元，公开发售约 1,944 倍认购）、瑶芯微。</td></tr>
+          <tr><td>全天</td><td><b>限售解禁：</b>Wind 口径 7 家、3,460.63 万股、<b>15.61 亿元</b>（为近期极小值）。菊乐股份 7.82 亿（占 21.63%）、剑桥科技 6.11 亿（1.89%）、迪哲医药-U 1.28 亿；另索菲亚 5,067.71 万股 / 3.63 亿（占 5.26%，与 Wind 口径范围不同，并列标注）。</td></tr>
+          <tr><td>全天</td><td><b>今日起实施：</b>商务部、海关总署 2026 年第 63 号公告 —— 对<b>部分腿式机器人相关物项实施出口管制</b>。六家期货交易所：标准仓单与国债作为保证金手续费调为 0，国债保证金折扣比率调至 90%。</td></tr>
+          <tr><td>今日交易提示</td><td><b>ST 诺泰</b> 停牌一天（12/30 复牌并撤销风险警示，更名“诺泰生物”）；<b>纳指系跨境 ETF 停牌至 10:30</b>（嘉实、景顺、华夏、国泰、易方达、汇添富、广发、招商等，二级市场溢价）；*ST 香雪 10 转 14、*ST 英飞 10 转 11 除权；好上好（13.09 元）、和远气体（26.12 元）增发上市。</td></tr>
+          <tr><td>10:00</td><td>中国贸促会 12 月例行新闻发布会。</td></tr>
+          <tr><td>全天</td><td><b>2026 摩尔线程 MUSA 开发者大会（MDC 2026）</b>12/29–30 北京中关村国际创新中心，拟发布 10 余项新品（MTT S6000、T1000 等）；<b>2026 龙蜥操作系统大会</b>（阿里云、中兴、海光、Intel、Arm、浪潮、AMD 等 25 家理事单位）；<b>2026 通信产业大会</b>暨第 21 届通信技术年会（北京）；<b>2026 太空计算产业发展大会</b>（浙江台州）；碳纤维分会年会（12/29–30）；AIZQ2026 第二届粤港澳大湾区 AI 硬件千人嘉年华（深圳）；第十八届中国生物产业大会（广州，至 12/30）。</td></tr>
+          <tr><td>22:00</td><td>美国 10 月 FHFA 房价指数（月率 / 年率）、10 月 S&amp;P/CS 20 座大城市房价指数年率。</td></tr>
+          <tr><td>23:30</td><td>美国 12 月达拉斯联储商业活动指数（前值 6.8）。</td></tr>
+          <tr><td>美东时间</td><td>美国财政部拍卖 440 亿美元 7 年期国债（本周合计 1,830 亿中期国债拍卖的最后一轮）。</td></tr>
+          <tr><td>本周后续</td><td>12/30 保伦股份 603295（沪主板）申购 + 国家外汇局公布国际收支 / 外债数据；<b>12/31 09:30 中国 12 月官方制造业 PMI</b>（前值 49.4）；<b>12/31 03:00 美联储 12 月会议纪要</b>；<b>1/1 元旦 A 股休市</b>，1/5 开市；<b>1/2 芯片出口管制法案自动成法</b>；1/1 起 2027 关税方案、消费税部分品目征收环节后移生效。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>今日最需要盯的一件事：</b>1.13 万亿地量能不能被打破。高开是外因送的，站住要靠成交额 —— 09:30–10:00 不到 4,000 亿，那么 3,562–3,577 就是今天的天花板；超过 4,000 亿且科创 50 收复 1,237.43，才有资格谈打破地量。另外别忘了 1 月 2 日芯片法案自动成法，这是报表之外、随时会响的那颗雷。
+  </div>
+
+  <footer>
+    <p><b>数据来源：</b>上海证券交易所、深圳证券交易所、北京证券交易所、同花顺 iFinD、东方财富 / Choice、腾讯自选股行情接口、财联社、证券时报、上海证券报、中国证券报、新华财经、新华社、央视新闻、每日经济新闻、中国基金报、21 财经、澎湃新闻、华尔街见闻、新浪财经、Cboe、Yahoo Finance、Wind（解禁）、CME FedWatch。</p>
+    <p><b>口径说明：</b>① 美股为 12/28（周一）收盘；欧股英国富时 100 因节礼日补休，CAC40 / DAX 为 12/28 收盘；LME 同日休市。② 涨跌家数取行情接口口径 2,030 / 3,355（Wind 口径 2,029 / 3,353）；涨停跌停取含 ST 口径 54 / 61（主板口径 44 / 46），炸板取财联社口径 16 家 / 封板率 73.33%（含 ST 全口径 21 家 / 57.45%）。③ VIX 存在 15.43–15.69 多源差异，采用 Cboe 15.55；黄金存在 3,607.0（2 月合约）与 3,603.1 两口径；10Y 美债存在 5.0337% 与 5.026% 两口径，均已并列。④ 富士 A50 夜盘 12,696 为 12/29 05:16 收盘，早于今晨亚太开盘，仅供参考。⑤ 日经 / KOSPI 最新点位未获取，仅列涨跌幅。</p>
+    <p><b>免责声明：</b>以上为信息梳理，不构成投资建议。市场有风险，决策需独立判断。</p>
+  </footer>
+
+</div>
+</body>
+</html>
